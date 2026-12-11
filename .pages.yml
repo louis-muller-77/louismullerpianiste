@@ -1,0 +1,197 @@
+# Configuration du backoffice Pages CMS (https://app.pagescms.org)
+# Chaque champ ci-dessous devient un champ de formulaire dans le backoffice.
+
+media:
+  - name: images
+    label: Photos
+    input: images
+    output: images
+    extensions: [jpg, jpeg, png, webp]
+  - name: videos
+    label: Vidéos
+    input: videos
+    output: videos
+    extensions: [mp4, jpg]
+
+content:
+  - name: site
+    label: Contenu du site
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: seo
+        label: Référencement Google
+        type: object
+        fields:
+          - { name: title, label: Titre de l'onglet et de Google, type: string }
+          - { name: description, label: Description pour Google, type: text }
+
+      - name: hero
+        label: 1. Bandeau d'accueil
+        type: object
+        fields:
+          - { name: kicker, label: Petite ligne au-dessus du nom, type: string }
+          - { name: title, label: Nom affiché, type: string }
+          - { name: subtitle, label: Phrase d'accroche, type: text }
+          - { name: button, label: Texte du bouton, type: string }
+          - { name: image, label: Photo principale, type: image, options: { media: images } }
+
+      - name: about
+        label: 2. À propos
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: "Texte (laisser une ligne vide entre deux paragraphes)", type: text }
+          - { name: image, label: Photo, type: image, options: { media: images } }
+          - name: highlights
+            label: Chiffres clés
+            type: object
+            list: true
+            fields:
+              - { name: number, label: Chiffre, type: string }
+              - { name: label, label: Légende, type: string }
+
+      - name: services
+        label: 3. Prestations
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - name: items
+            label: Types d'événements
+            type: object
+            list: true
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+
+      - name: photostrip
+        label: 3 bis. Bandeau de photos (entre Prestations et Formules)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: images } }
+          - { name: alt, label: Description de la photo, type: string }
+
+      - name: formulas
+        label: 4. Formules
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: note, label: Texte d'introduction, type: text }
+          - name: items
+            label: Formules
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Nom, type: string }
+              - { name: text, label: Description, type: text }
+              - { name: price, label: "Prix affiché (vide = « Sur devis »), ex. : À partir de 300 €", type: string }
+
+      - name: repertoire
+        label: 5. Répertoire
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: intro, label: Introduction, type: text }
+          - { name: image, label: Photo à côté du répertoire, type: image, options: { media: images } }
+          - { name: image_alt, label: Description de la photo, type: string }
+          - name: items
+            label: Styles
+            type: object
+            list: true
+            fields:
+              - { name: style, label: Style, type: string }
+              - { name: examples, label: Exemples, type: text }
+
+      - name: residences
+        label: 6. Où m'écouter (résidences)
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: image, label: Photo à côté des lieux, type: image, options: { media: images } }
+          - { name: image_alt, label: Description de la photo, type: string }
+          - name: items
+            label: Lieux
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Lieu, type: string }
+              - { name: detail, label: Détail, type: string }
+
+      - name: video
+        label: 7. Vidéo
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: youtube, label: "Identifiant YouTube (ce qui suit v= dans le lien)", type: string }
+          - { name: caption, label: Légende, type: string }
+
+      - name: gallery
+        label: 8. Galerie photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image, options: { media: images } }
+          - { name: alt, label: "Description de la photo (pour Google et l'accessibilité)", type: string }
+
+      - name: testimonials
+        label: 9. Avis clients
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: visible, label: "Nombre d'avis affichés avant « Plus d'avis »", type: number }
+          - { name: allow_reviews, label: "Afficher le bouton « Laisser un avis »", type: boolean }
+          - name: items
+            label: Avis
+            type: object
+            list: true
+            fields:
+              - { name: quote, label: Texte de l'avis, type: text }
+              - { name: author, label: Auteur, type: string }
+              - { name: event, label: Événement, type: string }
+              - { name: rating, label: "Note sur 5", type: number }
+
+      - name: corporate
+        label: 10. Entreprises
+        type: object
+        fields:
+          - { name: show, label: Afficher cette section, type: boolean }
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: image, label: Photo, type: image, options: { media: images } }
+          - { name: image_alt, label: Description de la photo, type: string }
+
+      - name: faq
+        label: 11. Questions fréquentes
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - name: items
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: answer, label: Réponse, type: text }
+
+      - name: contact
+        label: 12. Contact
+        type: object
+        fields:
+          - { name: title, label: Titre, type: string }
+          - { name: text, label: Texte, type: text }
+          - { name: email, label: E-mail, type: string }
+          - { name: phone, label: Téléphone, type: string }
+          - { name: instagram, label: "Compte Instagram (sans @)", type: string }
+          - { name: linkaband, label: Lien Linkaband, type: string }
+          - { name: web3forms_key, label: "Clé Web3Forms (formulaire de contact, voir le guide)", type: string }
+
+      - name: finale
+        label: 13. Vidéo de fin de page
+        type: object
+        fields:
+          - { name: show, label: Afficher la vidéo, type: boolean }
+          - { name: video, label: "Vidéo MP4 horizontale (moins de 10 Mo)", type: file, options: { media: videos } }
+          - { name: poster, label: "Image affichée avant le chargement", type: file, options: { media: videos } }
+          - { name: caption, label: Phrase sur la vidéo, type: string }

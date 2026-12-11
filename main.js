@@ -1,0 +1,350 @@
+/* Site de Louis Muller, pianiste.
+   Tout le texte vient de content/site.json (modifiable depuis le backoffice Pages CMS).
+   Ce fichier ne contient que la mise en page : pas besoin d'y toucher pour changer le contenu. */
+
+(function () {
+  "use strict";
+
+  var esc = function (s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  };
+  var paras = function (s) {
+    return String(s || "").split(/\n\s*\n/).filter(Boolean)
+      .map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+  };
+  var list = function (a) { return Array.isArray(a) ? a : []; };
+  var num = function (i) { return ["I", "II", "III", "IV", "V", "VI"][i] || String(i + 1); };
+
+  function render(d) {
+    var h = d.hero || {}, ab = d.about || {}, sv = d.services || {}, fo = d.formulas || {},
+        rp = d.repertoire || {}, fi = d.finale || {}, rs = d.residences || {}, vd = d.video || {}, ts = d.testimonials || {},
+        co = d.corporate || {}, fq = d.faq || {}, ct = d.contact || {};
+
+    if (d.seo && d.seo.title) document.title = d.seo.title;
+    if (d.seo && d.seo.description) {
+      var m = document.querySelector('meta[name="description"]');
+      if (m) m.setAttribute("content", d.seo.description);
+    }
+
+    var html = "";
+
+    html += '<section class="hero" id="top">' +
+      '<div class="hero-text">' +
+        '<span class="eyebrow">' + esc(h.kicker) + "</span>" +
+        "<h1>" + esc(h.title) + "</h1>" +
+        '<div class="gold-line"></div>' +
+        "<p>" + esc(h.subtitle) + "</p>" +
+        '<div class="hero-actions">' +
+          '<a class="btn" href="#contact">' + esc(h.button || "Me contacter") + "</a>" +
+          (vd.youtube ? '<a class="btn btn-ghost" href="#video">Voir la vidéo</a>' : "") +
+        "</div>" +
+      "</div>" +
+      (h.image ? '<div class="hero-img"><img src="' + esc(h.image) + '" alt="' + esc(h.title) + ' au piano" fetchpriority="high"></div>' : "") +
+    "</section>";
+
+    html += '<section id="apropos"><div class="wrap about-grid">' +
+      (ab.image ? '<div class="about-img reveal"><img src="' + esc(ab.image) + '" alt="Portrait de ' + esc(h.title) + '" loading="lazy"></div>' : "<div></div>") +
+      '<div class="reveal"><span class="eyebrow">À propos</span><h2>' + esc(ab.title) + "</h2>" + paras(ab.text) +
+        (list(ab.highlights).length ? '<div class="highlights">' + list(ab.highlights).map(function (x) {
+          return "<div><strong>" + esc(x.number) + "</strong><span>" + esc(x.label) + "</span></div>";
+        }).join("") + "</div>" : "") +
+      "</div></div></section>";
+
+    html += '<section class="services" id="prestations"><div class="wrap">' +
+      '<div class="center reveal"><span class="eyebrow">Prestations</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
+      '<div class="cards">' + list(sv.items).map(function (x) {
+        return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + esc(x.text) + "</p></div>";
+      }).join("") + "</div></div></section>";
+
+    if (list(d.photostrip).length) {
+      html += '<div class="photostrip">' + list(d.photostrip).map(function (x) {
+        return '<img class="reveal" src="' + esc(x.image) + '" alt="' + esc(x.alt) + '" loading="lazy">';
+      }).join("") + "</div>";
+    }
+
+    html += '<section class="formulas"><div class="wrap">' +
+      '<div class="center reveal"><span class="eyebrow">Formules</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + esc(fo.note) + "</p></div>" +
+      '<div class="formula-grid">' + list(fo.items).map(function (x, i) {
+        return '<div class="formula reveal"><div class="num">' + num(i) + "</div><h3>" + esc(x.name) + "</h3><p>" + esc(x.text) + "</p>" +
+          '<div class="price">' + esc(x.price || "Sur devis") + "</div>" +
+          '<a class="formula-link" href="#contact" data-formula="' + i + '">Demander cette formule <span aria-hidden="true">→</span></a></div>';
+      }).join("") + "</div></div></section>";
+
+    html += '<section id="repertoire"><div class="wrap' + (rp.image ? " split" : "") + '"><div>' +
+      '<div class="reveal"><span class="eyebrow">Répertoire</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
+      '<div class="rep-grid">' + list(rp.items).map(function (x) {
+        return '<div class="rep reveal"><h3>' + esc(x.style) + "</h3><p>" + esc(x.examples) + "</p></div>";
+      }).join("") + "</div></div>" +
+      (rp.image ? '<figure class="side-photo reveal"><img src="' + esc(rp.image) + '" alt="' + esc(rp.image_alt) + '" loading="lazy"></figure>' : "") +
+      "</div></section>";
+
+    if (list(rs.items).length) {
+      html += '<section class="residences"><div class="wrap' + (rs.image ? " split split-rev" : "") + '">' +
+        (rs.image ? '<figure class="side-photo reveal"><img src="' + esc(rs.image) + '" alt="' + esc(rs.image_alt) + '" loading="lazy"></figure>' : "") +
+        '<div><div class="reveal"><span class="eyebrow">Résidences</span><h2>' + esc(rs.title) + '</h2><div style="height:1.5rem"></div></div>' +
+        '<div class="res-list">' + list(rs.items).map(function (x) {
+          return '<div class="res reveal"><h3>' + esc(x.name) + "</h3><p>" + esc(x.detail) + "</p></div>";
+        }).join("") + "</div></div></div></section>";
+    }
+
+    if (vd.youtube || list(d.gallery).length) html += '<section id="video"><div class="wrap">' +
+      '<div class="center reveal"><span class="eyebrow">Écouter</span><h2>' + esc(vd.title || "En vidéo") + '</h2><div style="height:1.5rem"></div></div>' +
+      (vd.youtube ? '<div class="video-box reveal"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(vd.youtube) +
+        '" title="Vidéo de ' + esc(h.title) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+        '<p class="video-caption">' + esc(vd.caption) + "</p>" : "") +
+      (list(d.gallery).length ? '<div class="gallery">' + list(d.gallery).map(function (x) {
+        return '<img class="reveal" src="' + esc(x.image) + '" alt="' + esc(x.alt) + '" loading="lazy">';
+      }).join("") + "</div>" : "") +
+      "</div></section>";
+
+    if (list(ts.items).length || ts.allow_reviews !== false) {
+      var shown = Number(ts.visible) || 3;
+      var stars = function (n) { n = Math.max(1, Math.min(5, Math.round(Number(n) || 5))); return "★★★★★".slice(0, n) + '<span class="off">' + "★★★★★".slice(n) + "</span>"; };
+      html += '<section class="testimonials" id="avis"><div class="wrap">' +
+        '<div class="center reveal"><span class="eyebrow">Avis</span><h2>' + esc(ts.title) + '</h2><div style="height:2rem"></div></div>' +
+        '<div class="quotes">' + list(ts.items).map(function (x, i) {
+          return '<figure class="quote reveal' + (i >= shown ? " extra" : "") + '"' + (i >= shown ? " hidden" : "") + ' style="margin:0"><div class="stars" aria-label="' + esc(x.rating || 5) + ' sur 5">' + stars(x.rating) + "</div><blockquote>" + esc(x.quote) +
+            "</blockquote><cite>" + esc(x.author) + (x.event ? " · " + esc(x.event) : "") + "</cite></figure>";
+        }).join("") + "</div>" +
+        '<div class="review-actions">' +
+          (list(ts.items).length > shown ? '<button type="button" class="btn btn-ghost" id="more-reviews" aria-expanded="false">Plus d\'avis</button>' : "") +
+          (ts.allow_reviews !== false ? '<button type="button" class="btn" id="leave-review" aria-expanded="false" aria-controls="review-panel">Laisser un avis <span class="chev" aria-hidden="true">▾</span></button>' : "") +
+        "</div>" +
+        (ts.allow_reviews !== false ?
+          '<div class="review-panel" id="review-panel"><div class="review-inner"><form id="review-form" novalidate>' +
+            '<p class="review-intro">Vous avez fait appel à moi ? Votre avis m\'aide beaucoup. Il sera publié sur le site après relecture.</p>' +
+            '<div><label for="r-name">Prénom et initiale du nom</label><input id="r-name" name="name" required placeholder="Ex. : Claire M."></div>' +
+            '<div><label for="r-event">Événement</label><select id="r-event" name="event"><option>Mariage</option><option>Fiançailles</option><option>Anniversaire</option><option selected>Soirée privée</option><option>Dîner</option><option>Événement d\'entreprise</option><option>Bar, restaurant, hôtel</option><option>Autre</option></select></div>' +
+            '<fieldset class="full rating-set"><legend>Votre note</legend><div class="rating">' +
+              [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" id="r-s' + n + '" name="rating" value="' + n + '"' + (n === 5 ? " checked" : "") + '><label for="r-s' + n + '" title="' + n + ' sur 5">★</label>'; }).join("") +
+            "</div></fieldset>" +
+            '<div class="full"><label for="r-text">Votre avis</label><textarea id="r-text" name="review" required placeholder="Comment s\'est passée la soirée ?"></textarea></div>' +
+            '<div class="full"><label for="r-email">Votre e-mail (facultatif, jamais publié)</label><input id="r-email" name="email" type="email" autocomplete="email"></div>' +
+            '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">' +
+            '<div class="full"><button class="btn" type="submit">Envoyer mon avis</button></div>' +
+            '<p class="form-status" role="status"></p>' +
+          "</form></div></div>" : "") +
+        "</div></section>";
+    }
+
+    if (co.show !== false && co.title) {
+      html += '<section id="entreprise"><div class="wrap"><div class="corporate-box' + (co.image ? " with-photo" : "") + ' reveal">' +
+        (co.image ? '<figure class="corp-photo"><img src="' + esc(co.image) + '" alt="' + esc(co.image_alt) + '" loading="lazy"></figure>' : "") +
+        '<div><span class="eyebrow">Entreprises</span><h2>' + esc(co.title) + "</h2>" + (co.image ? "" : "</div><div>") +
+        paras(co.text) + '<a class="btn" href="#contact">Demander un devis</a></div>' +
+        "</div></div></section>";
+    }
+
+    if (list(fq.items).length) {
+      html += '<section class="faq"><div class="wrap">' +
+        '<div class="center reveal"><span class="eyebrow">FAQ</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
+        list(fq.items).map(function (x) {
+          return '<details class="reveal"><summary>' + esc(x.question) + "</summary><p>" + esc(x.answer) + "</p></details>";
+        }).join("") + "</div></section>";
+    }
+
+    var tel = String(ct.phone || "").replace(/[^\d+]/g, "");
+    html += '<section class="contact" id="contact"><div class="wrap contact-grid">' +
+      '<div class="contact-info reveal"><span class="eyebrow">Contact</span><h2>' + esc(ct.title) + "</h2><p>" + esc(ct.text) + "</p>" +
+        '<ul class="contact-lines">' +
+          (ct.email ? '<li><small>E-mail</small><a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></li>" : "") +
+          (ct.phone ? '<li><small>Téléphone</small><a href="tel:' + esc(tel) + '">' + esc(ct.phone) + "</a></li>" : "") +
+          (ct.instagram ? '<li><small>Instagram</small><a href="https://www.instagram.com/' + esc(ct.instagram) + '/" target="_blank" rel="noopener">@' + esc(ct.instagram) + "</a></li>" : "") +
+          (ct.linkaband ? '<li><small>Réserver aussi via</small><a href="' + esc(ct.linkaband) + '" target="_blank" rel="noopener">Linkaband</a></li>' : "") +
+        "</ul></div>" +
+      '<form class="reveal" id="contact-form" novalidate>' +
+        '<div><label for="f-name">Nom</label><input id="f-name" name="name" required autocomplete="name"></div>' +
+        '<div><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>' +
+        '<div><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div>' +
+        '<div><label for="f-type">Événement</label><select id="f-type" name="event"><option>Mariage</option><option>Fiançailles</option><option>Anniversaire</option><option selected>Soirée privée</option><option>Dîner</option><option>Événement d\'entreprise</option><option>Bar, restaurant, hôtel</option><option>Autre</option></select></div>' +
+        '<div class="full"><label for="f-formula">Formule</label><select id="f-formula" name="formula">' +
+          list(fo.items).map(function (x) {
+            return "<option>" + esc(x.name) + (x.price ? " · " + esc(x.price.charAt(0).toLowerCase() + x.price.slice(1)) : "") + "</option>";
+          }).join("") + '<option value="autre">Autre / Je ne sais pas encore</option></select></div>' +
+        '<div class="full other-wrap" hidden><label for="f-other">Votre demande musicale</label><textarea id="f-other" name="other" rows="3" placeholder="Ex. : un violon pour la cérémonie, un répertoire très jazz, je ne sais pas quelle formule choisir..."></textarea></div>' +
+        '<div class="full"><label for="f-place">Lieu et nombre d\'invités</label><input id="f-place" name="place" placeholder="Ex. : Paris 7e, 80 invités"></div>' +
+        '<div class="full"><label for="f-msg">Votre message</label><textarea id="f-msg" name="message" placeholder="Horaires, ambiance souhaitée, morceaux importants..."></textarea></div>' +
+        '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">' +
+        '<div class="full"><button class="btn" type="submit">Envoyer la demande</button></div>' +
+        '<p class="form-status" role="status"></p>' +
+      "</form></div></section>";
+
+    if (fi.show !== false && fi.video) {
+      html += '<section class="finale" aria-label="Vidéo">' +
+        '<video class="finale-video" muted loop playsinline preload="none"' + (fi.poster ? ' poster="' + esc(fi.poster) + '"' : "") + ' data-src="' + esc(fi.video) + '"></video>' +
+        '<div class="finale-shade"></div>' +
+        (fi.caption ? '<p class="finale-cap">' + esc(fi.caption) + "</p>" : "") +
+        '<button class="sound" type="button" aria-pressed="false" aria-label="Activer le son">' +
+          '<svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+          '<svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+        "</button></section>";
+    }
+
+    document.getElementById("app").innerHTML = html;
+    document.getElementById("footer").innerHTML = "© " + new Date().getFullYear() + " " + esc(h.title) + ", pianiste · " +
+      (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a>" : "");
+
+    setupForm(ct);
+    setupReviews(ct);
+    setupReveal();
+    setupFinale();
+  }
+
+  function setupReviews(ct) {
+    var more = document.getElementById("more-reviews");
+    if (more) more.addEventListener("click", function () {
+      var open = more.getAttribute("aria-expanded") !== "true";
+      document.querySelectorAll(".quote.extra").forEach(function (q) { q.hidden = !open; if (open) q.classList.add("in"); });
+      more.setAttribute("aria-expanded", String(open));
+      more.textContent = open ? "Moins d'avis" : "Plus d'avis";
+    });
+    var btn = document.getElementById("leave-review"), panel = document.getElementById("review-panel");
+    if (!btn || !panel) return;
+    btn.addEventListener("click", function () {
+      var open = !panel.classList.contains("open");
+      panel.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+      if (open) setTimeout(function () { var n = document.getElementById("r-name"); if (n) n.focus({ preventScroll: true }); }, 350);
+    });
+    var form = document.getElementById("review-form"), status = form.querySelector(".form-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      if (f.get("botcheck")) return;
+      if (!f.get("name") || !f.get("review")) { status.textContent = "Merci d'indiquer votre nom et votre avis."; return; }
+      var txt = "Nouvel avis pour le site\n\nNom : " + f.get("name") + "\nÉvénement : " + f.get("event") + "\nNote : " + f.get("rating") + "/5\nE-mail : " + (f.get("email") || "-") + "\n\n" + f.get("review");
+      if (ct.web3forms_key) {
+        status.textContent = "Envoi en cours...";
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: ct.web3forms_key, subject: "Nouvel avis (" + f.get("rating") + "/5) : " + f.get("name"), from_name: "Site Louis Muller pianiste",
+            nom: f.get("name"), evenement: f.get("event"), note: f.get("rating") + "/5", email: f.get("email") || "", avis: f.get("review") })
+        }).then(function (r) { return r.json(); }).then(function (r) {
+          if (!r.success) throw new Error();
+          form.reset(); status.textContent = "Merci beaucoup ! Votre avis sera publié après relecture.";
+        }).catch(function () { status.textContent = "L'envoi a échoué. Vous pouvez m'écrire à " + ct.email + "."; });
+      } else {
+        window.location.href = "mailto:" + ct.email + "?subject=" + encodeURIComponent("Avis : " + f.get("name")) + "&body=" + encodeURIComponent(txt);
+        status.textContent = "Votre messagerie s'ouvre avec l'avis pré-rempli. Merci !";
+      }
+    });
+  }
+
+  function formulaLabel(f) {
+    var v = f.get("formula");
+    if (v === "autre") return "Autre / je ne sais pas encore" + (f.get("other") ? " : " + f.get("other") : "");
+    return v || "-";
+  }
+
+  function setupForm(ct) {
+    var form = document.getElementById("contact-form");
+    if (!form) return;
+    var sel = form.querySelector("#f-formula"), other = form.querySelector(".other-wrap");
+    var syncOther = function () {
+      var show = sel.value === "autre";
+      other.hidden = !show;
+      if (show) other.querySelector("textarea").focus({ preventScroll: true });
+    };
+    if (sel) {
+      sel.addEventListener("change", syncOther);
+      document.querySelectorAll(".formula-link").forEach(function (a) {
+        a.addEventListener("click", function () {
+          sel.selectedIndex = Number(a.dataset.formula) || 0;
+          other.hidden = true;
+          sel.classList.add("flash");
+          setTimeout(function () { sel.classList.remove("flash"); }, 1600);
+        });
+      });
+    }
+    var status = form.querySelector(".form-status");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(form);
+      if (!f.get("name") || !f.get("email")) { status.textContent = "Merci d'indiquer votre nom et votre e-mail."; return; }
+      if (f.get("botcheck")) return;
+      var summary = "Nom : " + f.get("name") + "\nE-mail : " + f.get("email") + "\nDate : " + (f.get("date") || "-") +
+        "\nÉvénement : " + f.get("event") + "\nFormule : " + formulaLabel(f) + "\nLieu / invités : " + (f.get("place") || "-") + "\n\n" + (f.get("message") || "");
+
+      if (ct.web3forms_key) {
+        status.textContent = "Envoi en cours...";
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: ct.web3forms_key,
+            subject: "Demande de prestation : " + f.get("event") + " (" + (f.get("date") || "date à définir") + ")",
+            from_name: "Site Louis Muller pianiste",
+            name: f.get("name"), email: f.get("email"), replyto: f.get("email"),
+            date: f.get("date"), evenement: f.get("event"), formule: formulaLabel(f), lieu: f.get("place"), message: f.get("message")
+          })
+        }).then(function (r) { return r.json(); }).then(function (r) {
+          if (r.success) { form.reset(); status.textContent = "Merci ! Votre demande est bien partie, je vous réponds sous 24 heures."; }
+          else throw new Error();
+        }).catch(function () {
+          status.textContent = "L'envoi a échoué. Écrivez-moi directement à " + ct.email + ".";
+        });
+      } else {
+        var subject = "Demande de prestation : " + f.get("event");
+        window.location.href = "mailto:" + ct.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(summary);
+        status.textContent = "Votre messagerie s'ouvre avec la demande pré-remplie.";
+      }
+    });
+  }
+
+  // Vidéo de fin : lecture muette quand elle est visible, bouton discret pour le son
+  function setupFinale() {
+    var box = document.querySelector(".finale");
+    if (!box) return;
+    var v = box.querySelector("video"), btn = box.querySelector(".sound");
+    var load = function () { if (!v.src && v.dataset.src) { v.src = v.dataset.src; } };
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { load(); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+          else { v.pause(); }
+        });
+      }, { threshold: 0.25 });
+      vio.observe(box);
+    } else { load(); v.play(); }
+    btn.addEventListener("click", function () {
+      load();
+      v.muted = !v.muted;
+      if (!v.muted) { v.volume = 0.8; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      btn.setAttribute("aria-pressed", String(!v.muted));
+      btn.setAttribute("aria-label", v.muted ? "Activer le son" : "Couper le son");
+    });
+  }
+
+  function setupReveal() {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  // Navigation
+  var nav = document.getElementById("nav");
+  var links = document.querySelector(".nav-links");
+  var toggle = document.querySelector(".nav-toggle");
+  window.addEventListener("scroll", function () { nav.classList.toggle("scrolled", window.scrollY > 40); });
+  toggle.addEventListener("click", function () {
+    var open = links.classList.toggle("open");
+    toggle.setAttribute("aria-expanded", open);
+  });
+  links.addEventListener("click", function (e) { if (e.target.tagName === "A") links.classList.remove("open"); });
+
+  // Contenu : intégré (aperçu) ou chargé depuis content/site.json
+  var inline = document.getElementById("site-data");
+  if (inline) { render(JSON.parse(inline.textContent)); return; }
+  fetch("content/site.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(render)
+    .catch(function () {
+      document.getElementById("app").innerHTML = '<p style="padding:8rem 2rem;text-align:center">Le contenu n\'a pas pu être chargé. ' +
+        "Si vous ouvrez le fichier en local, utilisez un petit serveur (voir le guide).</p>";
+    });
+})();

@@ -1,0 +1,213 @@
+{
+  "seo": {
+    "title": "Louis Muller, pianiste à Paris | Soirées, mariages, événements",
+    "description": "Pianiste à Paris pour soirées privées, mariages, dîners, anniversaires et événements d'entreprise. Piano solo, piano et chant, trio. Classique, jazz, variété."
+  },
+  "hero": {
+    "kicker": "Pianiste · Paris",
+    "title": "Louis Muller",
+    "subtitle": "Le piano qui donne le ton de vos soirées. Classique, jazz chaleureux et grandes chansons, en solo, avec chanteuse ou en trio.",
+    "button": "Demander une date",
+    "image": "images/accueil-piano-contre-jour.webp"
+  },
+  "about": {
+    "title": "Quinze ans de piano, et l'envie de faire vibrer une salle",
+    "text": "Je joue du piano depuis plus de quinze ans, avec une formation de conservatoire, et je me produis aujourd'hui chaque semaine dans des lieux parisiens.\n\nMon rôle : installer la bonne ambiance au bon moment. Un fond musical élégant pendant le cocktail, des standards que tout le monde fredonne au dîner, puis un final plus enlevé quand la soirée décolle. Je construis le répertoire avec vous, je m'adapte à la salle et au public, et je reste volontiers un peu plus longtemps quand l'ambiance le demande.",
+    "image": "images/portrait-piano-bar.webp",
+    "highlights": [
+      {
+        "number": "15 ans",
+        "label": "de piano, formation conservatoire"
+      },
+      {
+        "number": "2 soirs",
+        "label": "par semaine en prestations à Paris"
+      },
+      {
+        "number": "4,8/5",
+        "label": "note moyenne de mes clients"
+      }
+    ]
+  },
+  "services": {
+    "title": "Pour quels événements ?",
+    "items": [
+      {
+        "title": "Mariages et fiançailles",
+        "text": "Cérémonie, cocktail, dîner : une musique sur mesure, de l'entrée des mariés aux premières danses."
+      },
+      {
+        "title": "Soirées privées et anniversaires",
+        "text": "Chez vous ou dans un lieu privatisé, une ambiance chaleureuse et vivante, à l'écoute de vos invités."
+      },
+      {
+        "title": "Dîners et dîners-spectacles",
+        "text": "Un fond musical élégant qui laisse parler les convives, puis des moments plus présents entre les plats."
+      },
+      {
+        "title": "Bars, restaurants et hôtels",
+        "text": "Soirées piano-bar ponctuelles ou résidences régulières, avec un répertoire qui fidélise la clientèle."
+      },
+      {
+        "title": "Concerts",
+        "text": "Programmes classiques, jazz ou chanson, en solo ou avec mes chanteuses."
+      }
+    ]
+  },
+  "photostrip": [
+    {
+      "image": "images/piano-droit-chapeau-chanteuse.webp",
+      "alt": "Louis Muller au piano droit, chanteuse au fond de la salle"
+    },
+    {
+      "image": "images/piano-lampe.webp",
+      "alt": "Louis Muller au piano à la lumière d'une lampe"
+    },
+    {
+      "image": "images/silhouette-fenetre.webp",
+      "alt": "Silhouette de Louis Muller au piano devant une fenêtre"
+    }
+  ],
+  "formulas": {
+    "title": "Les formules",
+    "note": "Chaque prestation s'adapte à votre événement : durée, lieu et répertoire. Je joue de préférence sur le piano du lieu, et je peux venir avec un piano numérique et une sonorisation si besoin.",
+    "items": [
+      {
+        "name": "Piano solo",
+        "text": "Le format le plus souple, du cocktail au dîner.",
+        "price": "À partir de 300 €"
+      },
+      {
+        "name": "Piano et chant",
+        "text": "Avec l'une de mes chanteuses, pour les grandes chansons et les moments forts.",
+        "price": "À partir de 500 €"
+      },
+      {
+        "name": "Piano, deux voix et guitare",
+        "text": "Une vraie formation pour faire danser et chanter toute la salle.",
+        "price": "Parlons-en"
+      }
+    ]
+  },
+  "repertoire": {
+    "title": "Répertoire",
+    "intro": "Un répertoire accessible et chaleureux, construit avec vous. Vous pouvez me demander vos morceaux préférés.",
+    "items": [
+      {
+        "style": "Classique",
+        "examples": "Chopin, Debussy, Satie, Liszt, Mozart"
+      },
+      {
+        "style": "Jazz",
+        "examples": "Standards, bossa-nova, swing, ballades façon piano-bar"
+      },
+      {
+        "style": "Chanson française et variété",
+        "examples": "Les grands classiques à fredonner ensemble"
+      },
+      {
+        "style": "Pop, blues et musique latine",
+        "examples": "Des titres connus de tous, arrangés pour le piano"
+      }
+    ],
+    "image": "images/mains-clavier.webp",
+    "image_alt": "Mains sur le clavier d'un piano à queue"
+  },
+  "residences": {
+    "title": "Où m'écouter",
+    "items": [
+      {
+        "name": "OakenShield",
+        "detail": "Paris, tous les mercredis soir"
+      },
+      {
+        "name": "Roger la Grenouille",
+        "detail": "Paris, tous les jeudis soir"
+      },
+      {
+        "name": "Bouquet Saint Paul",
+        "detail": "Paris, occasionnellement"
+      },
+      {
+        "name": "Hôtel Estellar",
+        "detail": "Lima, Pérou, six mois de résidence"
+      }
+    ],
+    "image": "images/chapeau-gros-plan.webp",
+    "image_alt": "Louis Muller au piano dans un bar parisien"
+  },
+  "video": {
+    "title": "En vidéo",
+    "youtube": "",
+    "caption": "Un extrait en situation. D'autres vidéos sur Instagram."
+  },
+  "gallery": [],
+  "testimonials": {
+    "title": "Ils m'ont fait confiance",
+    "items": [
+      {
+        "quote": "Merci pour cette prestation : nous gardons d'excellents souvenirs de notre anniversaire de mariage. Nous recommanderons Louis autour de nous.",
+        "author": "Marie-Caroline D.",
+        "event": "Anniversaire de mariage",
+        "rating": 5
+      },
+      {
+        "quote": "Très disponible et à l'écoute, Louis a fait de notre soirée une vraie réussite. Je le recommande chaudement.",
+        "author": "Héloïse D.",
+        "event": "Fiançailles",
+        "rating": 5
+      },
+      {
+        "quote": "Très professionnel, et il n'hésite pas à rester plus longtemps quand l'ambiance l'exige.",
+        "author": "Sébastien J.",
+        "event": "Anniversaire",
+        "rating": 5
+      }
+    ],
+    "visible": 3,
+    "allow_reviews": true
+  },
+  "corporate": {
+    "show": true,
+    "title": "Événements d'entreprise",
+    "text": "Cocktails, séminaires, soirées clients, galas ou afterworks : je joue en solo ou avec ma formation, en m'adaptant au rythme de votre événement. Étudiant à HEC Paris, je connais les attentes du monde de l'entreprise : ponctualité, discrétion, interlocuteur unique et devis rapide.",
+    "image": "images/costume-piano-queue-salle-boisee.webp",
+    "image_alt": "Louis Muller en costume au piano à queue dans une salle boisée"
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "items": [
+      {
+        "question": "Où vous déplacez-vous ?",
+        "answer": "Paris et l'Île-de-France en priorité. Ailleurs en France, contactez-moi : c'est possible selon la date et le projet."
+      },
+      {
+        "question": "Faut-il un piano sur place ?",
+        "answer": "Je joue de préférence sur le piano du lieu. Sinon, je peux venir avec un piano numérique et une sonorisation."
+      },
+      {
+        "question": "Peut-on choisir les morceaux ?",
+        "answer": "Oui. Nous construisons ensemble le répertoire : vos morceaux préférés, ceux à éviter, et les moments clés de la soirée."
+      },
+      {
+        "question": "Combien de temps à l'avance réserver ?",
+        "answer": "Le plus tôt est le mieux pour les samedis et les mariages, mais n'hésitez pas à me contacter même pour une date proche."
+      }
+    ]
+  },
+  "contact": {
+    "title": "Parlons de votre événement",
+    "text": "Dites-moi la date, le lieu et le type de soirée : je vous réponds sous 24 heures avec une proposition.",
+    "email": "louismuller.musique@gmail.com",
+    "phone": "06 01 71 73 17",
+    "instagram": "louis_muller_piano",
+    "linkaband": "",
+    "web3forms_key": ""
+  },
+  "finale": {
+    "show": true,
+    "video": "videos/piano-clavier.mp4",
+    "poster": "videos/piano-clavier.jpg",
+    "caption": "Merci de votre visite. À très vite au piano."
+  }
+}
