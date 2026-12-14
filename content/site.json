@@ -119,17 +119,20 @@
       {
         "name": "Piano solo",
         "text": "Le format le plus souple, du cocktail au dîner.",
-        "price": "À partir de 300 €"
+        "price": "À partir de 300 €",
+        "details": false
       },
       {
         "name": "Piano et chant",
         "text": "Une chanteuse m'accompagne pour les grandes chansons et les moments forts.",
-        "price": "À partir de 500 €"
+        "price": "À partir de 500 €",
+        "details": false
       },
       {
         "name": "Plusieurs instruments",
         "text": "Une vraie formation pour faire faire vibrer toute la salle.",
-        "price": "Parlons-en"
+        "price": "Parlons-en",
+        "details": true
       }
     ]
   },

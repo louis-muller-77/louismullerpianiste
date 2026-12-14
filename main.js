@@ -200,7 +200,7 @@
         '<div><label for="f-type">Événement</label><select id="f-type" name="event">' + evOpts + '</select></div>' +
         '<div class="full"><label for="f-formula">Formule</label><select id="f-formula" name="formula">' +
           list(fo.items).map(function (x) {
-            return "<option>" + esc(x.name) + (x.price ? " · " + esc(x.price.charAt(0).toLowerCase() + x.price.slice(1)) : "") + "</option>";
+            return "<option" + (x.details ? ' data-details="1"' : "") + ">" + esc(x.name) + (x.price ? " · " + esc(x.price.charAt(0).toLowerCase() + x.price.slice(1)) : "") + "</option>";
           }).join("") + '<option value="autre">Autre / Je ne sais pas encore</option></select></div>' +
         '<div class="full other-wrap" hidden><label for="f-other">Votre demande musicale</label><textarea id="f-other" name="other" rows="3" placeholder="Ex. : un violon pour la cérémonie, un répertoire très jazz, je ne sais pas quelle formule choisir..."></textarea></div>' +
         '<div class="full"><label for="f-place">Lieu et nombre d\'invités</label><input id="f-place" name="place" placeholder="Ex. : Paris 7e, 80 invités"></div>' +
@@ -363,7 +363,7 @@
   function formulaLabel(f) {
     var v = f.get("formula");
     if (v === "autre") return "Autre / je ne sais pas encore" + (f.get("other") ? " : " + f.get("other") : "");
-    return v || "-";
+    return (v || "-") + (f.get("other") ? " : " + f.get("other") : "");
   }
 
   function setupForm(ct) {
@@ -371,16 +371,18 @@
     if (!form) return;
     var sel = form.querySelector("#f-formula"), other = form.querySelector(".other-wrap");
     var syncOther = function () {
-      var show = sel.value === "autre";
+      var opt = sel.options[sel.selectedIndex];
+      var show = sel.value === "autre" || !!(opt && opt.dataset.details);
       other.hidden = !show;
-      if (show) other.querySelector("textarea").focus({ preventScroll: true });
+      if (!show) other.querySelector("textarea").value = "";
+      return show;
     };
     if (sel) {
-      sel.addEventListener("change", syncOther);
+      sel.addEventListener("change", function () { if (syncOther()) other.querySelector("textarea").focus({ preventScroll: true }); });
       document.querySelectorAll(".formula-link").forEach(function (a) {
         a.addEventListener("click", function () {
           sel.selectedIndex = Number(a.dataset.formula) || 0;
-          other.hidden = true;
+          syncOther();
           sel.classList.add("flash");
           setTimeout(function () { sel.classList.remove("flash"); }, 1600);
         });

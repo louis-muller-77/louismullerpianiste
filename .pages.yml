@@ -125,6 +125,7 @@ content:
               - { name: name, label: Nom, type: string }
               - { name: text, label: Description, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
               - { name: price, label: "Prix affiché (vide = « Sur devis »), ex. : À partir de 300 €", type: string }
+              - { name: details, label: "Ouvrir la zone « Votre demande musicale » quand cette formule est choisie", type: boolean }
 
       - name: repertoire
         label: Répertoire
