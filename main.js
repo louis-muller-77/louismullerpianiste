@@ -28,6 +28,10 @@
       if (m) m.setAttribute("content", d.seo.description);
     }
 
+    var evList = list(ct.events).map(function (x) { return String(x && x.name || x); }).filter(Boolean);
+    if (!evList.length) evList = ["Mariage", "Fiançailles", "Anniversaire", "Soirée privée", "Dîner", "Événement d'entreprise", "Bar, restaurant, hôtel", "Autre"];
+    var evDef = ct.event_default || "Soirée privée";
+    var evOpts = evList.map(function (x) { return "<option" + (x === evDef ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("");
     var html = "", S = {}, cur = "_hero";
     function cut(k) { S[cur] = html; html = ""; cur = k; }
 
@@ -52,7 +56,7 @@
     cut("about");
     html += '<section id="apropos"><div class="wrap about-grid">' +
       (ab.image ? '<div class="about-img reveal"><img src="' + esc(ab.image) + '" alt="Portrait de ' + esc(h.title) + '" loading="lazy"></div>' : "<div></div>") +
-      '<div class="reveal"><span class="eyebrow">À propos</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">Lire la suite</button>' +
+      '<div class="reveal"><span class="eyebrow">' + esc(ab.eyebrow || "À propos") + '</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">' + esc(ab.more_label || "Lire la suite") + '</button>' +
         (list(ab.highlights).length ? '<div class="highlights">' + list(ab.highlights).map(function (x) {
           return "<div><strong>" + esc(x.number) + "</strong><span>" + esc(x.label) + "</span></div>";
         }).join("") + "</div>" : "") +
@@ -60,10 +64,10 @@
 
     cut("services");
     html += '<section class="services" id="prestations"><div class="wrap">' +
-      '<div class="center reveal"><span class="eyebrow">Prestations</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
+      '<div class="center reveal"><span class="eyebrow">' + esc(sv.eyebrow || "Prestations") + '</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
       '<div class="cards">' + list(sv.items).map(function (x) {
         return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + esc(x.text) + "</p></div>";
-      }).join("") + '</div><p class="swipe-hint">Faites glisser pour voir tous les événements →</p></div></section>';
+      }).join("") + '</div><p class="swipe-hint">' + esc(sv.swipe_hint || "Faites glisser pour voir tous les événements →") + '</p></div></section>';
 
     cut("photostrip");
     if (list(d.photostrip).length) {
@@ -74,25 +78,25 @@
 
     cut("formulas");
     html += '<section class="formulas"><div class="wrap">' +
-      '<div class="center reveal"><span class="eyebrow">Formules</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + esc(fo.note) + "</p></div>" +
+      '<div class="center reveal"><span class="eyebrow">' + esc(fo.eyebrow || "Formules") + '</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + esc(fo.note) + "</p></div>" +
       '<div class="formula-grid">' + list(fo.items).map(function (x, i) {
         return '<div class="formula reveal"><div class="num">' + num(i) + "</div><h3>" + esc(x.name) + "</h3><p>" + esc(x.text) + "</p>" +
           '<div class="price">' + esc(x.price || "Sur devis") + "</div>" +
-          '<a class="formula-link" href="#contact" data-formula="' + i + '">Demander cette formule <span aria-hidden="true">→</span></a></div>';
+          '<a class="formula-link" href="#contact" data-formula="' + i + '">' + esc(fo.link_text || "Demander cette formule") + ' <span aria-hidden="true">→</span></a></div>';
       }).join("") + "</div></div></section>";
 
     cut("corporate");
     if (co.show !== false && co.title) {
       html += '<section id="entreprise" class="entreprise"><div class="wrap"><div class="corporate-box' + (co.image ? " with-photo" : "") + ' reveal">' +
         (co.image ? '<figure class="corp-photo"><img src="' + esc(co.image) + '" alt="' + esc(co.image_alt) + '" loading="lazy"></figure>' : "") +
-        '<div><span class="eyebrow">Entreprises</span><h2>' + esc(co.title) + "</h2>" + (co.image ? "" : "</div><div>") +
-        paras(co.text) + '<a class="btn" href="#contact">Demander un devis</a></div>' +
+        '<div><span class="eyebrow">' + esc(co.eyebrow || "Entreprises") + '</span><h2>' + esc(co.title) + "</h2>" + (co.image ? "" : "</div><div>") +
+        paras(co.text) + '<a class="btn" href="#contact">' + esc(co.button || "Demander un devis") + '</a></div>' +
         "</div></div></section>";
     }
 
     cut("repertoire");
     html += '<section id="repertoire"><div class="wrap' + (rp.image ? " split" : "") + '"><div>' +
-      '<div class="reveal"><span class="eyebrow">Répertoire</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
+      '<div class="reveal"><span class="eyebrow">' + esc(rp.eyebrow || "Répertoire") + '</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
       '<div class="rep-grid">' + list(rp.items).map(function (x) {
         return '<div class="rep reveal"><h3>' + esc(x.style) + "</h3><p>" + esc(x.examples) + "</p></div>";
       }).join("") + "</div></div>" +
@@ -103,7 +107,7 @@
     if (list(rs.items).length) {
       html += '<section class="residences"><div class="wrap' + (rs.image ? " split split-rev" : "") + '">' +
         (rs.image ? '<figure class="side-photo reveal"><img src="' + esc(rs.image) + '" alt="' + esc(rs.image_alt) + '" loading="lazy"></figure>' : "") +
-        '<div><div class="reveal"><span class="eyebrow">Résidences</span><h2>' + esc(rs.title) + '</h2><div style="height:1.5rem"></div></div>' +
+        '<div><div class="reveal"><span class="eyebrow">' + esc(rs.eyebrow || "Résidences") + '</span><h2>' + esc(rs.title) + '</h2><div style="height:1.5rem"></div></div>' +
         '<div class="res-list">' + list(rs.items).map(function (x) {
           return '<div class="res reveal"><h3>' + esc(x.name) + "</h3><p>" + esc(x.detail) + "</p></div>";
         }).join("") + "</div></div></div></section>";
@@ -111,7 +115,7 @@
 
     cut("video");
     if (vd.youtube || list(d.gallery).length) html += '<section id="video"><div class="wrap">' +
-      '<div class="center reveal"><span class="eyebrow">Écouter</span><h2>' + esc(vd.title || "En vidéo") + '</h2><div style="height:1.5rem"></div></div>' +
+      '<div class="center reveal"><span class="eyebrow">' + esc(vd.eyebrow || "Écouter") + '</span><h2>' + esc(vd.title || "En vidéo") + '</h2><div style="height:1.5rem"></div></div>' +
       (vd.youtube ? '<div class="video-box reveal"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(vd.youtube) +
         '" title="Vidéo de ' + esc(h.title) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
         '<p class="video-caption">' + esc(vd.caption) + "</p>" : "") +
@@ -125,20 +129,20 @@
       var shown = Number(ts.visible) || 3;
       var stars = function (n) { n = Math.max(1, Math.min(5, Math.round(Number(n) || 5))); return "★★★★★".slice(0, n) + '<span class="off">' + "★★★★★".slice(n) + "</span>"; };
       html += '<section class="testimonials" id="avis"><div class="wrap">' +
-        '<div class="center reveal"><span class="eyebrow">Avis</span><h2>' + esc(ts.title) + '</h2><div style="height:2rem"></div></div>' +
+        '<div class="center reveal"><span class="eyebrow">' + esc(ts.eyebrow || "Avis") + '</span><h2>' + esc(ts.title) + '</h2><div style="height:2rem"></div></div>' +
         '<div class="quotes">' + list(ts.items).map(function (x, i) {
           return '<figure class="quote reveal' + (i >= shown ? " extra" : "") + '"' + (i >= shown ? " hidden" : "") + ' style="margin:0"><div class="stars" aria-label="' + esc(x.rating || 5) + ' sur 5">' + stars(x.rating) + "</div><blockquote>" + esc(x.quote) +
             "</blockquote><cite>" + esc(x.author) + (x.event ? " · " + esc(x.event) : "") + "</cite></figure>";
         }).join("") + "</div>" +
         '<div class="review-actions">' +
-          (list(ts.items).length > shown ? '<button type="button" class="btn btn-ghost" id="more-reviews" aria-expanded="false">Plus d\'avis</button>' : "") +
-          (ts.allow_reviews !== false ? '<button type="button" class="btn" id="leave-review" aria-expanded="false" aria-controls="review-panel">Laisser un avis <span class="chev" aria-hidden="true">▾</span></button>' : "") +
+          (list(ts.items).length > shown ? '<button type="button" class="btn btn-ghost" id="more-reviews" aria-expanded="false">' + esc(ts.more_button || "Plus d'avis") + '</button>' : "") +
+          (ts.allow_reviews !== false ? '<button type="button" class="btn" id="leave-review" aria-expanded="false" aria-controls="review-panel">' + esc(ts.review_button || "Laisser un avis") + ' <span class="chev" aria-hidden="true">▾</span></button>' : "") +
         "</div>" +
         (ts.allow_reviews !== false ?
           '<div class="review-panel" id="review-panel"><div class="review-inner"><form id="review-form" novalidate>' +
-            '<p class="review-intro">Vous avez fait appel à moi ? Votre avis m\'aide beaucoup. Il sera publié sur le site après relecture.</p>' +
+            '<p class="review-intro">' + esc(ts.review_intro || "Vous avez fait appel à moi ? Votre avis m'aide beaucoup. Il sera publié sur le site après relecture.") + '</p>' +
             '<div><label for="r-name">Prénom et initiale du nom</label><input id="r-name" name="name" required placeholder="Ex. : Claire M."></div>' +
-            '<div><label for="r-event">Événement</label><select id="r-event" name="event"><option>Mariage</option><option>Fiançailles</option><option>Anniversaire</option><option selected>Soirée privée</option><option>Dîner</option><option>Événement d\'entreprise</option><option>Bar, restaurant, hôtel</option><option>Autre</option></select></div>' +
+            '<div><label for="r-event">Événement</label><select id="r-event" name="event">' + evOpts + '</select></div>' +
             '<fieldset class="full rating-set"><legend>Votre note</legend><div class="rating">' +
               [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" id="r-s' + n + '" name="rating" value="' + n + '"' + (n === 5 ? " checked" : "") + '><label for="r-s' + n + '" title="' + n + ' sur 5">★</label>'; }).join("") +
             "</div></fieldset>" +
@@ -155,7 +159,7 @@
     cut("faq");
     if (list(fq.items).length) {
       html += '<section class="faq"><div class="wrap">' +
-        '<div class="center reveal"><span class="eyebrow">FAQ</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
+        '<div class="center reveal"><span class="eyebrow">' + esc(fq.eyebrow || "FAQ") + '</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
         list(fq.items).map(function (x) {
           return '<details class="reveal"><summary>' + esc(x.question) + "</summary><p>" + esc(x.answer) + "</p></details>";
         }).join("") + "</div></section>";
@@ -164,7 +168,7 @@
     cut("contact");
     var tel = String(ct.phone || "").replace(/[^\d+]/g, "");
     html += '<section class="contact" id="contact"><div class="wrap contact-grid">' +
-      '<div class="contact-info reveal"><span class="eyebrow">Contact</span><h2>' + esc(ct.title) + "</h2><p>" + esc(ct.text) + "</p>" +
+      '<div class="contact-info reveal"><span class="eyebrow">' + esc(ct.eyebrow || "Contact") + '</span><h2>' + esc(ct.title) + "</h2><p>" + esc(ct.text) + "</p>" +
         '<ul class="contact-lines">' +
           (ct.email ? '<li><small>E-mail</small><a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></li>" : "") +
           (ct.phone ? '<li><small>Téléphone</small><a href="tel:' + esc(tel) + '">' + esc(ct.phone) + "</a></li>" : "") +
@@ -175,7 +179,7 @@
         '<div><label for="f-name">Nom</label><input id="f-name" name="name" required autocomplete="name"></div>' +
         '<div><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" required autocomplete="email"></div>' +
         '<div><label for="f-date">Date</label><input id="f-date" name="date" type="date"></div>' +
-        '<div><label for="f-type">Événement</label><select id="f-type" name="event"><option>Mariage</option><option>Fiançailles</option><option>Anniversaire</option><option selected>Soirée privée</option><option>Dîner</option><option>Événement d\'entreprise</option><option>Bar, restaurant, hôtel</option><option>Autre</option></select></div>' +
+        '<div><label for="f-type">Événement</label><select id="f-type" name="event">' + evOpts + '</select></div>' +
         '<div class="full"><label for="f-formula">Formule</label><select id="f-formula" name="formula">' +
           list(fo.items).map(function (x) {
             return "<option>" + esc(x.name) + (x.price ? " · " + esc(x.price.charAt(0).toLowerCase() + x.price.slice(1)) : "") + "</option>";
@@ -184,7 +188,7 @@
         '<div class="full"><label for="f-place">Lieu et nombre d\'invités</label><input id="f-place" name="place" placeholder="Ex. : Paris 7e, 80 invités"></div>' +
         '<div class="full"><label for="f-msg">Votre message</label><textarea id="f-msg" name="message" placeholder="Horaires, ambiance souhaitée, morceaux importants..."></textarea></div>' +
         '<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">' +
-        '<div class="full"><button class="btn" type="submit">Envoyer la demande</button></div>' +
+        '<div class="full"><button class="btn" type="submit">' + esc(ct.submit || "Envoyer la demande") + '</button></div>' +
         '<p class="form-status" role="status"></p>' +
       "</form></div></section>";
 
@@ -215,7 +219,11 @@
     var nav = document.querySelector(".nav-links");
     if (nav) {
       var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
-      navLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); a.hidden = !t; });
+      navLinks.forEach(function (a) {
+        var t = document.querySelector(a.getAttribute("href")); a.hidden = !t;
+        var eb = t && a !== nav.querySelector(".nav-cta") && t.querySelector(".eyebrow");
+        if (eb && a.getAttribute("href") !== "#top") a.textContent = eb.textContent;
+      });
       var cta = nav.querySelector(".nav-cta");
       navLinks.filter(function (a) { return a !== cta && !a.hidden; }).sort(function (x, y) {
         var ex = document.querySelector(x.getAttribute("href")), ey = document.querySelector(y.getAttribute("href"));
@@ -247,7 +255,8 @@
       var open = more.getAttribute("aria-expanded") !== "true";
       document.querySelectorAll(".quote.extra").forEach(function (q) { q.hidden = !open; if (open) q.classList.add("in"); });
       more.setAttribute("aria-expanded", String(open));
-      more.textContent = open ? "Moins d'avis" : "Plus d'avis";
+      if (!more.dataset.label) more.dataset.label = more.textContent;
+      more.textContent = open ? "Moins d'avis" : more.dataset.label;
     });
     var btn = document.getElementById("leave-review"), panel = document.getElementById("review-panel");
     if (!btn || !panel) return;
@@ -288,7 +297,8 @@
     b.addEventListener("click", function () {
       var open = t.classList.toggle("open");
       b.setAttribute("aria-expanded", String(open));
-      b.textContent = open ? "Réduire" : "Lire la suite";
+      if (!b.dataset.label) b.dataset.label = b.textContent;
+      b.textContent = open ? "Réduire" : b.dataset.label;
     });
   }
 

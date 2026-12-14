@@ -28,6 +28,7 @@
     "credit_link": "https://www.instagram.com/guilhem_bonnet/"
   },
   "about": {
+    "eyebrow": "À propos",
     "title": "Quinze ans de piano, et l'envie de faire vibrer une salle",
     "text": "Je joue du piano depuis plus de quinze ans, avec une formation en conservatoire, et je me produis aujourd'hui chaque semaine dans des restaurants parisiens.\n\nMon objectif : créer une ambiance adaptée, au bon moment. Un fond musical élégant pendant le cocktail, des classiques que tout le monde fredonne au dîner, puis un final plus enlevé quand la soirée décolle. Je construis le répertoire avec vous, je m'adapte à la salle et au public, et je reste volontiers un peu plus longtemps quand l'ambiance le demande.",
     "image": "images/portrait-piano-bar.webp",
@@ -44,9 +45,11 @@
         "number": "4,8/5",
         "label": "note moyenne de mes clients"
       }
-    ]
+    ],
+    "more_label": "Lire la suite"
   },
   "services": {
+    "eyebrow": "Prestations",
     "title": "Pour quels événements ?",
     "items": [
       {
@@ -69,7 +72,8 @@
         "title": "Concerts",
         "text": "Programmes classiques, jazz ou chanson, en solo ou avec mes chanteuses."
       }
-    ]
+    ],
+    "swipe_hint": "Faites glisser pour voir tous les événements →"
   },
   "photostrip": [
     {
@@ -86,6 +90,7 @@
     }
   ],
   "formulas": {
+    "eyebrow": "Formules",
     "title": "Les formules",
     "note": "Chaque prestation s'adapte à votre événement : durée, lieu et répertoire. Je joue de préférence sur le piano du lieu, et je peux venir avec un piano numérique et une sonorisation si besoin.",
     "items": [
@@ -104,9 +109,11 @@
         "text": "Une vraie formation pour faire danser et chanter toute la salle.",
         "price": "Parlons-en"
       }
-    ]
+    ],
+    "link_text": "Demander cette formule"
   },
   "repertoire": {
+    "eyebrow": "Répertoire",
     "title": "Répertoire",
     "intro": "Un répertoire accessible et chaleureux, construit avec vous. Vous pouvez me demander vos morceaux préférés.",
     "image": "images/mains-clavier.webp",
@@ -131,6 +138,7 @@
     ]
   },
   "residences": {
+    "eyebrow": "Résidences",
     "title": "Où m'écouter",
     "image": "images/chapeau-gros-plan.webp",
     "image_alt": "Louis Muller au piano dans un bar parisien",
@@ -154,10 +162,12 @@
     ]
   },
   "video": {
+    "eyebrow": "Écouter",
     "title": "En vidéo",
     "caption": "Un extrait en situation. D'autres vidéos sur Instagram."
   },
   "testimonials": {
+    "eyebrow": "Avis",
     "title": "Ils m'ont fait confiance",
     "visible": 3,
     "allow_reviews": true,
@@ -180,16 +190,22 @@
         "event": "Anniversaire",
         "rating": 5
       }
-    ]
+    ],
+    "review_button": "Laisser un avis",
+    "more_button": "Plus d'avis",
+    "review_intro": "Vous avez fait appel à moi ? Votre avis m'aide beaucoup. Il sera publié sur le site après relecture."
   },
   "corporate": {
+    "eyebrow": "Entreprises",
     "show": true,
     "title": "Événements d'entreprise",
     "text": "Cocktails, séminaires, soirées clients, galas ou afterworks : je joue en solo ou avec ma formation, en m'adaptant au rythme de votre événement. Étudiant à HEC Paris, je connais les attentes du monde de l'entreprise : ponctualité, discrétion, interlocuteur unique et devis rapide.",
     "image": "images/costume-piano-queue-salle-boisee.webp",
-    "image_alt": "Louis Muller en costume au piano à queue dans une salle boisée"
+    "image_alt": "Louis Muller en costume au piano à queue dans une salle boisée",
+    "button": "Demander un devis"
   },
   "faq": {
+    "eyebrow": "FAQ",
     "title": "Questions fréquentes",
     "items": [
       {
@@ -211,11 +227,24 @@
     ]
   },
   "contact": {
+    "eyebrow": "Contact",
     "title": "Parlons de votre événement",
     "text": "Dites-moi la date, le lieu et le type de soirée : je vous réponds sous 24 heures avec une proposition.",
     "email": "louismuller.musique@gmail.com",
     "phone": "06 01 71 73 17",
-    "instagram": "louis_muller_piano"
+    "instagram": "louis_muller_piano",
+    "submit": "Envoyer la demande",
+    "events": [
+      "Mariage",
+      "Fiançailles",
+      "Anniversaire",
+      "Soirée privée",
+      "Dîner",
+      "Événement d'entreprise",
+      "Bar, restaurant, hôtel",
+      "Autre"
+    ],
+    "event_default": "Soirée privée"
   },
   "finale": {
     "show": true,

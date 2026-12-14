@@ -51,7 +51,7 @@ content:
           - { name: description, label: Description pour Google, type: text }
 
       - name: hero
-        label: 1. Bandeau d'accueil
+        label: Bandeau d'accueil
         type: object
         fields:
           - { name: kicker, label: Petite ligne au-dessus du nom, type: string }
@@ -63,11 +63,13 @@ content:
           - { name: credit_link, label: Lien du crédit photo, type: string }
 
       - name: about
-        label: 2. À propos
+        label: À propos
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : À propos)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: text, label: "Texte (laisser une ligne vide entre deux paragraphes)", type: text }
+          - { name: more_label, label: "Bouton pour déplier le texte sur téléphone", type: string }
           - { name: image, label: Photo, type: image, options: { media: images } }
           - name: highlights
             label: Chiffres clés
@@ -78,10 +80,12 @@ content:
               - { name: label, label: Légende, type: string }
 
       - name: services
-        label: 3. Prestations
+        label: Prestations
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Prestations)", type: string }
           - { name: title, label: Titre, type: string }
+          - { name: swipe_hint, label: "Indication de défilement (téléphone)", type: string }
           - name: items
             label: Types d'événements
             type: object
@@ -91,7 +95,7 @@ content:
               - { name: text, label: Texte, type: text }
 
       - name: photostrip
-        label: 3 bis. Bandeau de photos (entre Prestations et Formules)
+        label: Bandeau de photos (entre Prestations et Formules)
         type: object
         list: true
         fields:
@@ -99,11 +103,13 @@ content:
           - { name: alt, label: Description de la photo, type: string }
 
       - name: formulas
-        label: 4. Formules
+        label: Formules
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Formules)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: note, label: Texte d'introduction, type: text }
+          - { name: link_text, label: "Texte du lien sous chaque formule", type: string }
           - name: items
             label: Formules
             type: object
@@ -114,9 +120,10 @@ content:
               - { name: price, label: "Prix affiché (vide = « Sur devis »), ex. : À partir de 300 €", type: string }
 
       - name: repertoire
-        label: 5. Répertoire
+        label: Répertoire
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Répertoire)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: intro, label: Introduction, type: text }
           - { name: image, label: Photo à côté du répertoire, type: image, options: { media: images } }
@@ -130,9 +137,10 @@ content:
               - { name: examples, label: Exemples, type: text }
 
       - name: residences
-        label: 6. Où m'écouter (résidences)
+        label: Résidences (où m'écouter)
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Résidences)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: image, label: Photo à côté des lieux, type: image, options: { media: images } }
           - { name: image_alt, label: Description de la photo, type: string }
@@ -145,15 +153,16 @@ content:
               - { name: detail, label: Détail, type: string }
 
       - name: video
-        label: 7. Vidéo
+        label: Vidéo
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Écouter)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: youtube, label: "Identifiant YouTube (ce qui suit v= dans le lien)", type: string }
           - { name: caption, label: Légende, type: string }
 
       - name: gallery
-        label: 8. Galerie photos
+        label: Galerie photos
         type: object
         list: true
         fields:
@@ -161,12 +170,16 @@ content:
           - { name: alt, label: "Description de la photo (pour Google et l'accessibilité)", type: string }
 
       - name: testimonials
-        label: 9. Avis clients
+        label: Avis clients
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Avis)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: visible, label: "Nombre d'avis affichés avant « Plus d'avis »", type: number }
           - { name: allow_reviews, label: "Afficher le bouton « Laisser un avis »", type: boolean }
+          - { name: review_button, label: "Texte du bouton « Laisser un avis »", type: string }
+          - { name: more_button, label: "Texte du bouton « Plus d'avis »", type: string }
+          - { name: review_intro, label: "Phrase d'introduction du formulaire d'avis", type: text }
           - name: items
             label: Avis
             type: object
@@ -178,19 +191,22 @@ content:
               - { name: rating, label: "Note sur 5", type: number }
 
       - name: corporate
-        label: 10. Entreprises
+        label: Entreprises
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Entreprises)", type: string }
           - { name: show, label: Afficher cette section, type: boolean }
           - { name: title, label: Titre, type: string }
           - { name: text, label: Texte, type: text }
+          - { name: button, label: Texte du bouton, type: string }
           - { name: image, label: Photo, type: image, options: { media: images } }
           - { name: image_alt, label: Description de la photo, type: string }
 
       - name: faq
-        label: 11. Questions fréquentes
+        label: Questions fréquentes
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : FAQ)", type: string }
           - { name: title, label: Titre, type: string }
           - name: items
             label: Questions
@@ -201,11 +217,15 @@ content:
               - { name: answer, label: Réponse, type: text }
 
       - name: contact
-        label: 12. Contact
+        label: Contact
         type: object
         fields:
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Contact)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: text, label: Texte, type: text }
+          - { name: submit, label: "Texte du bouton d'envoi", type: string }
+          - { name: events, label: "Types d'événements proposés dans le formulaire", type: string, list: true }
+          - { name: event_default, label: "Événement sélectionné par défaut (doit être dans la liste)", type: string }
           - { name: email, label: E-mail, type: string }
           - { name: phone, label: Téléphone, type: string }
           - { name: instagram, label: "Compte Instagram (sans @)", type: string }
@@ -213,7 +233,7 @@ content:
           - { name: web3forms_key, label: "Clé Web3Forms (formulaire de contact, voir le guide)", type: string }
 
       - name: finale
-        label: 13. Vidéo de fin de page
+        label: Vidéo de fin de page
         type: object
         fields:
           - { name: show, label: Afficher la vidéo, type: boolean }
