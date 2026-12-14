@@ -28,7 +28,8 @@
       if (m) m.setAttribute("content", d.seo.description);
     }
 
-    var html = "";
+    var html = "", S = {}, cur = "_hero";
+    function cut(k) { S[cur] = html; html = ""; cur = k; }
 
     html += '<section class="hero" id="top">' +
       '<div class="hero-text">' +
@@ -48,6 +49,7 @@
         "</div>" : "") +
     "</section>";
 
+    cut("about");
     html += '<section id="apropos"><div class="wrap about-grid">' +
       (ab.image ? '<div class="about-img reveal"><img src="' + esc(ab.image) + '" alt="Portrait de ' + esc(h.title) + '" loading="lazy"></div>' : "<div></div>") +
       '<div class="reveal"><span class="eyebrow">À propos</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">Lire la suite</button>' +
@@ -56,18 +58,21 @@
         }).join("") + "</div>" : "") +
       "</div></div></section>";
 
+    cut("services");
     html += '<section class="services" id="prestations"><div class="wrap">' +
       '<div class="center reveal"><span class="eyebrow">Prestations</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
       '<div class="cards">' + list(sv.items).map(function (x) {
         return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + esc(x.text) + "</p></div>";
       }).join("") + '</div><p class="swipe-hint">Faites glisser pour voir tous les événements →</p></div></section>';
 
+    cut("photostrip");
     if (list(d.photostrip).length) {
       html += '<div class="photostrip">' + list(d.photostrip).map(function (x) {
         return '<img class="reveal" src="' + esc(x.image) + '" alt="' + esc(x.alt) + '" loading="lazy">';
       }).join("") + "</div>";
     }
 
+    cut("formulas");
     html += '<section class="formulas"><div class="wrap">' +
       '<div class="center reveal"><span class="eyebrow">Formules</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + esc(fo.note) + "</p></div>" +
       '<div class="formula-grid">' + list(fo.items).map(function (x, i) {
@@ -76,6 +81,7 @@
           '<a class="formula-link" href="#contact" data-formula="' + i + '">Demander cette formule <span aria-hidden="true">→</span></a></div>';
       }).join("") + "</div></div></section>";
 
+    cut("corporate");
     if (co.show !== false && co.title) {
       html += '<section id="entreprise" class="entreprise"><div class="wrap"><div class="corporate-box' + (co.image ? " with-photo" : "") + ' reveal">' +
         (co.image ? '<figure class="corp-photo"><img src="' + esc(co.image) + '" alt="' + esc(co.image_alt) + '" loading="lazy"></figure>' : "") +
@@ -84,6 +90,7 @@
         "</div></div></section>";
     }
 
+    cut("repertoire");
     html += '<section id="repertoire"><div class="wrap' + (rp.image ? " split" : "") + '"><div>' +
       '<div class="reveal"><span class="eyebrow">Répertoire</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
       '<div class="rep-grid">' + list(rp.items).map(function (x) {
@@ -92,6 +99,7 @@
       (rp.image ? '<figure class="side-photo reveal"><img src="' + esc(rp.image) + '" alt="' + esc(rp.image_alt) + '" loading="lazy"></figure>' : "") +
       "</div></section>";
 
+    cut("residences");
     if (list(rs.items).length) {
       html += '<section class="residences"><div class="wrap' + (rs.image ? " split split-rev" : "") + '">' +
         (rs.image ? '<figure class="side-photo reveal"><img src="' + esc(rs.image) + '" alt="' + esc(rs.image_alt) + '" loading="lazy"></figure>' : "") +
@@ -101,6 +109,7 @@
         }).join("") + "</div></div></div></section>";
     }
 
+    cut("video");
     if (vd.youtube || list(d.gallery).length) html += '<section id="video"><div class="wrap">' +
       '<div class="center reveal"><span class="eyebrow">Écouter</span><h2>' + esc(vd.title || "En vidéo") + '</h2><div style="height:1.5rem"></div></div>' +
       (vd.youtube ? '<div class="video-box reveal"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(vd.youtube) +
@@ -111,6 +120,7 @@
       }).join("") + "</div>" : "") +
       "</div></section>";
 
+    cut("testimonials");
     if (list(ts.items).length || ts.allow_reviews !== false) {
       var shown = Number(ts.visible) || 3;
       var stars = function (n) { n = Math.max(1, Math.min(5, Math.round(Number(n) || 5))); return "★★★★★".slice(0, n) + '<span class="off">' + "★★★★★".slice(n) + "</span>"; };
@@ -142,6 +152,7 @@
     }
 
 
+    cut("faq");
     if (list(fq.items).length) {
       html += '<section class="faq"><div class="wrap">' +
         '<div class="center reveal"><span class="eyebrow">FAQ</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
@@ -150,6 +161,7 @@
         }).join("") + "</div></section>";
     }
 
+    cut("contact");
     var tel = String(ct.phone || "").replace(/[^\d+]/g, "");
     html += '<section class="contact" id="contact"><div class="wrap contact-grid">' +
       '<div class="contact-info reveal"><span class="eyebrow">Contact</span><h2>' + esc(ct.title) + "</h2><p>" + esc(ct.text) + "</p>" +
@@ -176,6 +188,7 @@
         '<p class="form-status" role="status"></p>' +
       "</form></div></section>";
 
+    cut("finale");
     if (fi.show !== false && fi.video) {
       html += '<section class="finale" aria-label="Vidéo">' +
         '<video class="finale-video" muted loop playsinline preload="none"' + (fi.poster ? ' poster="' + esc(fi.poster) + '"' : "") + ' data-src="' + esc(fi.video) + '"></video>' +
@@ -187,7 +200,28 @@
         "</button></section>";
     }
 
+    cut("_end");
+    var DEFAULT_ORDER = ["about", "services", "photostrip", "formulas", "corporate", "repertoire", "residences", "video", "testimonials", "faq", "contact"];
+    var order = (d.layout && Array.isArray(d.layout.order) && d.layout.order.length) ? d.layout.order : DEFAULT_ORDER;
+    var seen = {};
+    html = S._hero + order.map(function (k) {
+      k = String(k && k.value || k);
+      if (seen[k] || k === "_hero" || k === "finale") return "";
+      seen[k] = 1;
+      return S[k] || "";
+    }).join("") + (S.finale || "");
     document.getElementById("app").innerHTML = html;
+    // Menu : masque les liens vers les sections retirées et suit l'ordre choisi
+    var nav = document.querySelector(".nav-links");
+    if (nav) {
+      var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+      navLinks.forEach(function (a) { var t = document.querySelector(a.getAttribute("href")); a.hidden = !t; });
+      var cta = nav.querySelector(".nav-cta");
+      navLinks.filter(function (a) { return a !== cta && !a.hidden; }).sort(function (x, y) {
+        var ex = document.querySelector(x.getAttribute("href")), ey = document.querySelector(y.getAttribute("href"));
+        return ex.compareDocumentPosition(ey) & 4 ? -1 : 1;
+      }).forEach(function (a) { nav.insertBefore(a, cta || null); });
+    }
     // Barre d'action fixe sur mobile
     var telLink = String(ct.phone || "").replace(/[^\d+]/g, "");
     var bar = document.createElement("div");

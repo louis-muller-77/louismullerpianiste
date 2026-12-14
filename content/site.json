@@ -1,4 +1,19 @@
 {
+  "layout": {
+    "order": [
+      "about",
+      "services",
+      "photostrip",
+      "formulas",
+      "corporate",
+      "repertoire",
+      "residences",
+      "video",
+      "testimonials",
+      "faq",
+      "contact"
+    ]
+  },
   "seo": {
     "title": "Louis Muller, pianiste à Paris | Soirées, mariages, événements",
     "description": "Pianiste à Paris pour soirées privées, mariages, dîners, anniversaires et événements d'entreprise. Piano solo, piano et chant, trio. Classique, jazz, variété."

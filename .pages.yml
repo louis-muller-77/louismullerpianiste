@@ -20,6 +20,29 @@ content:
     path: content/site.json
     format: json
     fields:
+      - name: layout
+        label: "Ordre des sections"
+        description: "Glissez les lignes pour changer l'ordre des sections sur le site. Supprimez une ligne pour masquer la section, ajoutez-la de nouveau pour la remettre. L'accueil reste toujours en haut et la vidéo du clavier tout en bas."
+        type: object
+        fields:
+          - name: order
+            label: Sections, dans l'ordre d'affichage
+            type: select
+            list: true
+            options:
+              values:
+                - { value: about, label: "À propos" }
+                - { value: services, label: "Prestations" }
+                - { value: photostrip, label: "Bandeau de 3 photos" }
+                - { value: formulas, label: "Formules" }
+                - { value: corporate, label: "Entreprises" }
+                - { value: repertoire, label: "Répertoire" }
+                - { value: residences, label: "Résidences" }
+                - { value: video, label: "Vidéo YouTube" }
+                - { value: testimonials, label: "Avis" }
+                - { value: faq, label: "Questions fréquentes" }
+                - { value: contact, label: "Contact (formulaire)" }
+
       - name: seo
         label: Référencement Google
         type: object
