@@ -70,9 +70,9 @@
         '<div class="about-img about-slider reveal"><div class="slides">' + abImgs.map(function (x, i) {
           return '<img class="slide" src="' + esc(x.image) + '" alt="' + esc(x.alt || "Photo de " + h.title) + '"' + (i ? ' loading="lazy"' : "") + ">";
         }).join("") + '</div><div class="slider-nav">' +
-          '<button type="button" class="sl-btn sl-prev" aria-label="Photo précédente">‹</button>' +
+          '<button type="button" class="sl-btn sl-prev" aria-label="Photo précédente"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M17 6 L7 24 L17 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
           '<span class="sl-count" aria-live="polite"></span>' +
-          '<button type="button" class="sl-btn sl-next" aria-label="Photo suivante">›</button></div></div>'
+          '<button type="button" class="sl-btn sl-next" aria-label="Photo suivante"><svg viewBox="0 0 24 48" aria-hidden="true"><path d="M7 6 L17 24 L7 42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>'
       : abImgs.length ? '<div class="about-img reveal"><img src="' + esc(abImgs[0].image) + '" alt="' + esc(abImgs[0].alt || "Portrait de " + h.title) + '" loading="lazy"></div>' : "<div></div>") +
       '<div class="reveal"><span class="eyebrow">' + esc(ab.eyebrow || "À propos") + '</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">' + esc(ab.more_label || "Lire la suite") + '</button>' +
         (list(ab.highlights).length ? '<div class="highlights">' + list(ab.highlights).map(function (x) {
