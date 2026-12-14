@@ -144,16 +144,16 @@
     "image_alt": "Louis Muller au piano dans un bar parisien",
     "items": [
       {
-        "name": "[OakenShield] (https://oakenshield.bar/)",
-        "detail": "Paris, tous les mercredis soir"
-      },
-      {
         "name": "[Roger la Grenouille](https://www.roger-la-grenouille.com/)",
         "detail": "Paris, tous les jeudis soir"
       },
       {
         "name": "[Bouquet Saint Paul] (https://www.lebouquetsaintpaul.fr/)",
         "detail": "Paris, occasionnellement"
+      },
+      {
+        "name": "[OakenShield] (https://oakenshield.bar/)",
+        "detail": "Paris, tous les mercredis soir"
       },
       {
         "name": "[Hôtel Estellar] (https://www.estelarmiraflores.com/en/restaurants/)",
