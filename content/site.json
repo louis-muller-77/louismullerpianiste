@@ -8,7 +8,9 @@
     "title": "Louis Muller",
     "subtitle": "Le piano qui donne le ton de vos soirées. Classique, jazz chaleureux et grandes chansons, en solo, avec chanteuse ou en trio.",
     "button": "Demander une date",
-    "image": "images/accueil-piano-contre-jour.webp"
+    "image": "images/accueil-piano-contre-jour.webp",
+    "credit": "Photos : @guilhem_bonnet",
+    "credit_link": "https://www.instagram.com/guilhem_bonnet/"
   },
   "about": {
     "title": "Quinze ans de piano, et l'envie de faire vibrer une salle",

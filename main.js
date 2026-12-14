@@ -41,7 +41,9 @@
           (vd.youtube ? '<a class="btn btn-ghost" href="#video">Voir la vidéo</a>' : "") +
         "</div>" +
       "</div>" +
-      (h.image ? '<div class="hero-img"><img src="' + esc(h.image) + '" alt="' + esc(h.title) + ' au piano" fetchpriority="high"></div>' : "") +
+      (h.image ? '<div class="hero-img"><img src="' + esc(h.image) + '" alt="' + esc(h.title) + ' au piano" fetchpriority="high">' +
+        (h.credit ? (h.credit_link ? '<a class="credit" href="' + esc(h.credit_link) + '" target="_blank" rel="noopener">' + esc(h.credit) + "</a>" : '<span class="credit">' + esc(h.credit) + "</span>") : "") +
+        "</div>" : "") +
     "</section>";
 
     html += '<section id="apropos"><div class="wrap about-grid">' +

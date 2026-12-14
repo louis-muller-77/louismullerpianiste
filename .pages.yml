@@ -36,6 +36,8 @@ content:
           - { name: subtitle, label: Phrase d'accroche, type: text }
           - { name: button, label: Texte du bouton, type: string }
           - { name: image, label: Photo principale, type: image, options: { media: images } }
+          - { name: credit, label: "Crédit photo (ex. : Photos : @guilhem_bonnet)", type: string }
+          - { name: credit_link, label: Lien du crédit photo, type: string }
 
       - name: about
         label: 2. À propos
