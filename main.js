@@ -234,6 +234,10 @@
       seen[k] = 1;
       return S[k] || "";
     }).join("") + (S.finale || "");
+    // Version des photos et vidéos : force le navigateur à recharger après chaque mise à jour
+    var me = document.querySelector('script[src*="main.js"]');
+    var ver = me && (me.getAttribute("src").split("v=")[1] || "");
+    if (ver) html = html.replace(/(src|poster|data-src)="((?:images|videos)\/[^"?]+)"/g, '$1="$2?v=' + ver + '"');
     document.getElementById("app").innerHTML = html;
     // Menu : masque les liens vers les sections retirées et suit l'ordre choisi
     var nav = document.querySelector(".nav-links");
