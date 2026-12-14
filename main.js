@@ -32,7 +32,9 @@
 
     html += '<section class="hero" id="top">' +
       '<div class="hero-text">' +
-        '<span class="eyebrow">' + esc(h.kicker) + "</span>" +
+        '<div class="hero-top"><span class="eyebrow">' + esc(h.kicker) + "</span>" +
+          (h.credit ? (h.credit_link ? '<a class="credit-m" href="' + esc(h.credit_link) + '" target="_blank" rel="noopener">' + esc(h.credit) + "</a>" : '<span class="credit-m">' + esc(h.credit) + "</span>") : "") +
+        "</div>" +
         "<h1>" + esc(h.title) + "</h1>" +
         '<div class="gold-line"></div>' +
         "<p>" + esc(h.subtitle) + "</p>" +
