@@ -74,6 +74,14 @@
           '<a class="formula-link" href="#contact" data-formula="' + i + '">Demander cette formule <span aria-hidden="true">→</span></a></div>';
       }).join("") + "</div></div></section>";
 
+    if (co.show !== false && co.title) {
+      html += '<section id="entreprise" class="entreprise"><div class="wrap"><div class="corporate-box' + (co.image ? " with-photo" : "") + ' reveal">' +
+        (co.image ? '<figure class="corp-photo"><img src="' + esc(co.image) + '" alt="' + esc(co.image_alt) + '" loading="lazy"></figure>' : "") +
+        '<div><span class="eyebrow">Entreprises</span><h2>' + esc(co.title) + "</h2>" + (co.image ? "" : "</div><div>") +
+        paras(co.text) + '<a class="btn" href="#contact">Demander un devis</a></div>' +
+        "</div></div></section>";
+    }
+
     html += '<section id="repertoire"><div class="wrap' + (rp.image ? " split" : "") + '"><div>' +
       '<div class="reveal"><span class="eyebrow">Répertoire</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
       '<div class="rep-grid">' + list(rp.items).map(function (x) {
@@ -131,13 +139,6 @@
         "</div></section>";
     }
 
-    if (co.show !== false && co.title) {
-      html += '<section id="entreprise"><div class="wrap"><div class="corporate-box' + (co.image ? " with-photo" : "") + ' reveal">' +
-        (co.image ? '<figure class="corp-photo"><img src="' + esc(co.image) + '" alt="' + esc(co.image_alt) + '" loading="lazy"></figure>' : "") +
-        '<div><span class="eyebrow">Entreprises</span><h2>' + esc(co.title) + "</h2>" + (co.image ? "" : "</div><div>") +
-        paras(co.text) + '<a class="btn" href="#contact">Demander un devis</a></div>' +
-        "</div></div></section>";
-    }
 
     if (list(fq.items).length) {
       html += '<section class="faq"><div class="wrap">' +
