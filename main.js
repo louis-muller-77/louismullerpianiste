@@ -12,7 +12,7 @@
   };
   // Liens dans les textes : [mot cliquable](https://adresse.fr)
   var rt = function (s) {
-    return esc(s).replace(/\[([^\]]+)\]\(\s*([^)\s]+)\s*\)/g, function (m, label, url) {
+    return esc(s).replace(/\[([^\]]+)\]\s*\(\s*([^)\s]+)\s*\)/g, function (m, label, url) {
       if (/^(javascript|data|vbscript):/i.test(url)) return label;
       if (!/^(https?:|mailto:|tel:|#|\/)/i.test(url)) url = /@/.test(url) && !/\//.test(url) ? "mailto:" + url : "https://" + url;
       var ext = /^https?:/i.test(url);
