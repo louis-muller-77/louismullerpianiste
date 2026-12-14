@@ -182,6 +182,18 @@
         "rating": 5
       },
       {
+        "quote": "On pouvait discuter sans hausser la voix, et dès qu'il y avait un blanc, on se retournait pour l'écouter.",
+        "author": "Alexandre P.",
+        "event": "Dîner privé",
+        "rating": 5
+      },
+      {
+        "quote": "Excellente soirée. Pour la cloture d'un séminaire d'entreprise, c'était parfait ! Les collègues ont apprécié.",
+        "author": "Guillaume T.",
+        "event": "Dîner d'Entreprise",
+        "rating": 5
+      },
+      {
         "quote": "Très disponible et à l'écoute, Louis a fait de notre soirée une vraie réussite. Je le recommande chaudement.",
         "author": "Héloïse D.",
         "event": "Fiançailles",
@@ -190,6 +202,18 @@
       {
         "quote": "Très professionnel, et il n'hésite pas à rester plus longtemps quand l'ambiance l'exige.",
         "author": "Sébastien J.",
+        "event": "Anniversaire",
+        "rating": 5
+      },
+      {
+        "quote": "Louis a joué pendant le cocktail et le dîner. Ma tante est restée debout à côté du piano presque tout le repas. On lui a demandé notre chanson à la dernière minute et il l'a jouée",
+        "author": "Claire M.",
+        "event": "Mariage",
+        "rating": 4
+      },
+      {
+        "quote": "Pour les 60 ans de ma mère, il a commencé tranquille avec du jazz, et à la fin tout le monde chantait du Goldman autour du piano",
+        "author": "Jacques  S.",
         "event": "Anniversaire",
         "rating": 5
       }
