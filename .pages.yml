@@ -48,7 +48,7 @@ content:
         type: object
         fields:
           - { name: title, label: Titre de l'onglet et de Google, type: string }
-          - { name: description, label: Description pour Google, type: text }
+          - { name: description, label: Description pour Google, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: hero
         label: Bandeau d'accueil
@@ -56,7 +56,7 @@ content:
         fields:
           - { name: kicker, label: Petite ligne au-dessus du nom, type: string }
           - { name: title, label: Nom affiché, type: string }
-          - { name: subtitle, label: Phrase d'accroche, type: text }
+          - { name: subtitle, label: Phrase d'accroche, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: button, label: Texte du bouton, type: string }
           - { name: image, label: Photo principale, type: image, options: { media: images } }
           - { name: credit, label: "Crédit photo (ex. : Photos : @guilhem_bonnet)", type: string }
@@ -68,7 +68,7 @@ content:
         fields:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : À propos)", type: string }
           - { name: title, label: Titre, type: string }
-          - { name: text, label: "Texte (laisser une ligne vide entre deux paragraphes)", type: text }
+          - { name: text, label: "Texte (laisser une ligne vide entre deux paragraphes)", type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: more_label, label: "Bouton pour déplier le texte sur téléphone", type: string }
           - { name: image, label: Photo, type: image, options: { media: images } }
           - name: highlights
@@ -92,7 +92,7 @@ content:
             list: true
             fields:
               - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
+              - { name: text, label: Texte, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: photostrip
         label: Bandeau de photos (entre Prestations et Formules)
@@ -108,7 +108,7 @@ content:
         fields:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Formules)", type: string }
           - { name: title, label: Titre, type: string }
-          - { name: note, label: Texte d'introduction, type: text }
+          - { name: note, label: Texte d'introduction, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: link_text, label: "Texte du lien sous chaque formule", type: string }
           - name: items
             label: Formules
@@ -116,7 +116,7 @@ content:
             list: true
             fields:
               - { name: name, label: Nom, type: string }
-              - { name: text, label: Description, type: text }
+              - { name: text, label: Description, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
               - { name: price, label: "Prix affiché (vide = « Sur devis »), ex. : À partir de 300 €", type: string }
 
       - name: repertoire
@@ -125,7 +125,7 @@ content:
         fields:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Répertoire)", type: string }
           - { name: title, label: Titre, type: string }
-          - { name: intro, label: Introduction, type: text }
+          - { name: intro, label: Introduction, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: image, label: Photo à côté du répertoire, type: image, options: { media: images } }
           - { name: image_alt, label: Description de la photo, type: string }
           - name: items
@@ -134,7 +134,7 @@ content:
             list: true
             fields:
               - { name: style, label: Style, type: string }
-              - { name: examples, label: Exemples, type: text }
+              - { name: examples, label: Exemples, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: residences
         label: Résidences (où m'écouter)
@@ -150,7 +150,7 @@ content:
             list: true
             fields:
               - { name: name, label: Lieu, type: string }
-              - { name: detail, label: Détail, type: string }
+              - { name: detail, label: Détail, type: string, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: video
         label: Vidéo
@@ -159,7 +159,7 @@ content:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Écouter)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: youtube, label: "Identifiant YouTube (ce qui suit v= dans le lien)", type: string }
-          - { name: caption, label: Légende, type: string }
+          - { name: caption, label: Légende, type: string, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: gallery
         label: Galerie photos
@@ -185,7 +185,7 @@ content:
             type: object
             list: true
             fields:
-              - { name: quote, label: Texte de l'avis, type: text }
+              - { name: quote, label: Texte de l'avis, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
               - { name: author, label: Auteur, type: string }
               - { name: event, label: Événement, type: string }
               - { name: rating, label: "Note sur 5", type: number }
@@ -197,7 +197,7 @@ content:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Entreprises)", type: string }
           - { name: show, label: Afficher cette section, type: boolean }
           - { name: title, label: Titre, type: string }
-          - { name: text, label: Texte, type: text }
+          - { name: text, label: Texte, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: button, label: Texte du bouton, type: string }
           - { name: image, label: Photo, type: image, options: { media: images } }
           - { name: image_alt, label: Description de la photo, type: string }
@@ -214,7 +214,7 @@ content:
             list: true
             fields:
               - { name: question, label: Question, type: string }
-              - { name: answer, label: Réponse, type: text }
+              - { name: answer, label: Réponse, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: contact
         label: Contact
@@ -222,7 +222,7 @@ content:
         fields:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Contact)", type: string }
           - { name: title, label: Titre, type: string }
-          - { name: text, label: Texte, type: text }
+          - { name: text, label: Texte, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: submit, label: "Texte du bouton d'envoi", type: string }
           - { name: events, label: "Types d'événements proposés dans le formulaire", type: string, list: true }
           - { name: event_default, label: "Événement sélectionné par défaut (doit être dans la liste)", type: string }
@@ -239,4 +239,4 @@ content:
           - { name: show, label: Afficher la vidéo, type: boolean }
           - { name: video, label: "Vidéo MP4 horizontale (moins de 10 Mo)", type: file, options: { media: videos } }
           - { name: poster, label: "Image affichée avant le chargement", type: file, options: { media: videos } }
-          - { name: caption, label: Phrase sur la vidéo, type: string }
+          - { name: caption, label: Phrase sur la vidéo, type: string, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }

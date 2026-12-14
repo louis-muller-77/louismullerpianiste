@@ -332,3 +332,5 @@ textarea { min-height: 130px; resize: vertical; }
 
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
 .nav-links a[hidden] { display: none !important; }
+.txt-link { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.txt-link:hover { color: var(--gold); }

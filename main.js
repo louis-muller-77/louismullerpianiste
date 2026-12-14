@@ -10,9 +10,18 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   };
+  // Liens dans les textes : [mot cliquable](https://adresse.fr)
+  var rt = function (s) {
+    return esc(s).replace(/\[([^\]]+)\]\(\s*([^)\s]+)\s*\)/g, function (m, label, url) {
+      if (/^(javascript|data|vbscript):/i.test(url)) return label;
+      if (!/^(https?:|mailto:|tel:|#|\/)/i.test(url)) url = /@/.test(url) && !/\//.test(url) ? "mailto:" + url : "https://" + url;
+      var ext = /^https?:/i.test(url);
+      return '<a class="txt-link" href="' + url + '"' + (ext ? ' target="_blank" rel="noopener"' : "") + ">" + label + "</a>";
+    });
+  };
   var paras = function (s) {
     return String(s || "").split(/\n\s*\n/).filter(Boolean)
-      .map(function (p) { return "<p>" + esc(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
+      .map(function (p) { return "<p>" + rt(p).replace(/\n/g, "<br>") + "</p>"; }).join("");
   };
   var list = function (a) { return Array.isArray(a) ? a : []; };
   var num = function (i) { return ["I", "II", "III", "IV", "V", "VI"][i] || String(i + 1); };
@@ -42,7 +51,7 @@
         "</div>" +
         "<h1>" + esc(h.title) + "</h1>" +
         '<div class="gold-line"></div>' +
-        "<p>" + esc(h.subtitle) + "</p>" +
+        "<p>" + rt(h.subtitle) + "</p>" +
         '<div class="hero-actions">' +
           '<a class="btn" href="#contact">' + esc(h.button || "Me contacter") + "</a>" +
           (vd.youtube ? '<a class="btn btn-ghost" href="#video">Voir la vidéo</a>' : "") +
@@ -66,7 +75,7 @@
     html += '<section class="services" id="prestations"><div class="wrap">' +
       '<div class="center reveal"><span class="eyebrow">' + esc(sv.eyebrow || "Prestations") + '</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
       '<div class="cards">' + list(sv.items).map(function (x) {
-        return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + esc(x.text) + "</p></div>";
+        return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + rt(x.text) + "</p></div>";
       }).join("") + '</div><p class="swipe-hint">' + esc(sv.swipe_hint || "Faites glisser pour voir tous les événements →") + '</p></div></section>';
 
     cut("photostrip");
@@ -78,9 +87,9 @@
 
     cut("formulas");
     html += '<section class="formulas"><div class="wrap">' +
-      '<div class="center reveal"><span class="eyebrow">' + esc(fo.eyebrow || "Formules") + '</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + esc(fo.note) + "</p></div>" +
+      '<div class="center reveal"><span class="eyebrow">' + esc(fo.eyebrow || "Formules") + '</span><h2>' + esc(fo.title) + '</h2><p class="lead">' + rt(fo.note) + "</p></div>" +
       '<div class="formula-grid">' + list(fo.items).map(function (x, i) {
-        return '<div class="formula reveal"><div class="num">' + num(i) + "</div><h3>" + esc(x.name) + "</h3><p>" + esc(x.text) + "</p>" +
+        return '<div class="formula reveal"><div class="num">' + num(i) + "</div><h3>" + esc(x.name) + "</h3><p>" + rt(x.text) + "</p>" +
           '<div class="price">' + esc(x.price || "Sur devis") + "</div>" +
           '<a class="formula-link" href="#contact" data-formula="' + i + '">' + esc(fo.link_text || "Demander cette formule") + ' <span aria-hidden="true">→</span></a></div>';
       }).join("") + "</div></div></section>";
@@ -96,9 +105,9 @@
 
     cut("repertoire");
     html += '<section id="repertoire"><div class="wrap' + (rp.image ? " split" : "") + '"><div>' +
-      '<div class="reveal"><span class="eyebrow">' + esc(rp.eyebrow || "Répertoire") + '</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + esc(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
+      '<div class="reveal"><span class="eyebrow">' + esc(rp.eyebrow || "Répertoire") + '</span><h2>' + esc(rp.title) + '</h2><p class="lead">' + rt(rp.intro) + '</p><div style="height:1.5rem"></div></div>' +
       '<div class="rep-grid">' + list(rp.items).map(function (x) {
-        return '<div class="rep reveal"><h3>' + esc(x.style) + "</h3><p>" + esc(x.examples) + "</p></div>";
+        return '<div class="rep reveal"><h3>' + esc(x.style) + "</h3><p>" + rt(x.examples) + "</p></div>";
       }).join("") + "</div></div>" +
       (rp.image ? '<figure class="side-photo reveal"><img src="' + esc(rp.image) + '" alt="' + esc(rp.image_alt) + '" loading="lazy"></figure>' : "") +
       "</div></section>";
@@ -109,7 +118,7 @@
         (rs.image ? '<figure class="side-photo reveal"><img src="' + esc(rs.image) + '" alt="' + esc(rs.image_alt) + '" loading="lazy"></figure>' : "") +
         '<div><div class="reveal"><span class="eyebrow">' + esc(rs.eyebrow || "Résidences") + '</span><h2>' + esc(rs.title) + '</h2><div style="height:1.5rem"></div></div>' +
         '<div class="res-list">' + list(rs.items).map(function (x) {
-          return '<div class="res reveal"><h3>' + esc(x.name) + "</h3><p>" + esc(x.detail) + "</p></div>";
+          return '<div class="res reveal"><h3>' + rt(x.name) + "</h3><p>" + rt(x.detail) + "</p></div>";
         }).join("") + "</div></div></div></section>";
     }
 
@@ -118,7 +127,7 @@
       '<div class="center reveal"><span class="eyebrow">' + esc(vd.eyebrow || "Écouter") + '</span><h2>' + esc(vd.title || "En vidéo") + '</h2><div style="height:1.5rem"></div></div>' +
       (vd.youtube ? '<div class="video-box reveal"><iframe src="https://www.youtube-nocookie.com/embed/' + esc(vd.youtube) +
         '" title="Vidéo de ' + esc(h.title) + '" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
-        '<p class="video-caption">' + esc(vd.caption) + "</p>" : "") +
+        '<p class="video-caption">' + rt(vd.caption) + "</p>" : "") +
       (list(d.gallery).length ? '<div class="gallery">' + list(d.gallery).map(function (x) {
         return '<img class="reveal" src="' + esc(x.image) + '" alt="' + esc(x.alt) + '" loading="lazy">';
       }).join("") + "</div>" : "") +
@@ -161,14 +170,14 @@
       html += '<section class="faq"><div class="wrap">' +
         '<div class="center reveal"><span class="eyebrow">' + esc(fq.eyebrow || "FAQ") + '</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
         list(fq.items).map(function (x) {
-          return '<details class="reveal"><summary>' + esc(x.question) + "</summary><p>" + esc(x.answer) + "</p></details>";
+          return '<details class="reveal"><summary>' + esc(x.question) + "</summary><p>" + rt(x.answer) + "</p></details>";
         }).join("") + "</div></section>";
     }
 
     cut("contact");
     var tel = String(ct.phone || "").replace(/[^\d+]/g, "");
     html += '<section class="contact" id="contact"><div class="wrap contact-grid">' +
-      '<div class="contact-info reveal"><span class="eyebrow">' + esc(ct.eyebrow || "Contact") + '</span><h2>' + esc(ct.title) + "</h2><p>" + esc(ct.text) + "</p>" +
+      '<div class="contact-info reveal"><span class="eyebrow">' + esc(ct.eyebrow || "Contact") + '</span><h2>' + esc(ct.title) + "</h2><p>" + rt(ct.text) + "</p>" +
         '<ul class="contact-lines">' +
           (ct.email ? '<li><small>E-mail</small><a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a></li>" : "") +
           (ct.phone ? '<li><small>Téléphone</small><a href="tel:' + esc(tel) + '">' + esc(ct.phone) + "</a></li>" : "") +
@@ -197,7 +206,7 @@
       html += '<section class="finale" aria-label="Vidéo">' +
         '<video class="finale-video" muted loop playsinline preload="none"' + (fi.poster ? ' poster="' + esc(fi.poster) + '"' : "") + ' data-src="' + esc(fi.video) + '"></video>' +
         '<div class="finale-shade"></div>' +
-        (fi.caption ? '<p class="finale-cap">' + esc(fi.caption) + "</p>" : "") +
+        (fi.caption ? '<p class="finale-cap">' + rt(fi.caption) + "</p>" : "") +
         '<button class="sound" type="button" aria-pressed="false" aria-label="Activer le son">' +
           '<svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
           '<svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
