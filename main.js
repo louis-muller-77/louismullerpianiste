@@ -48,7 +48,7 @@
 
     html += '<section id="apropos"><div class="wrap about-grid">' +
       (ab.image ? '<div class="about-img reveal"><img src="' + esc(ab.image) + '" alt="Portrait de ' + esc(h.title) + '" loading="lazy"></div>' : "<div></div>") +
-      '<div class="reveal"><span class="eyebrow">À propos</span><h2>' + esc(ab.title) + "</h2>" + paras(ab.text) +
+      '<div class="reveal"><span class="eyebrow">À propos</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">Lire la suite</button>' +
         (list(ab.highlights).length ? '<div class="highlights">' + list(ab.highlights).map(function (x) {
           return "<div><strong>" + esc(x.number) + "</strong><span>" + esc(x.label) + "</span></div>";
         }).join("") + "</div>" : "") +
@@ -58,7 +58,7 @@
       '<div class="center reveal"><span class="eyebrow">Prestations</span><h2>' + esc(sv.title) + '</h2><div style="height:2rem"></div></div>' +
       '<div class="cards">' + list(sv.items).map(function (x) {
         return '<div class="card reveal"><h3>' + esc(x.title) + "</h3><p>" + esc(x.text) + "</p></div>";
-      }).join("") + "</div></div></section>";
+      }).join("") + '</div><p class="swipe-hint">Faites glisser pour voir tous les événements →</p></div></section>';
 
     if (list(d.photostrip).length) {
       html += '<div class="photostrip">' + list(d.photostrip).map(function (x) {
@@ -186,11 +186,21 @@
     }
 
     document.getElementById("app").innerHTML = html;
+    // Barre d'action fixe sur mobile
+    var telLink = String(ct.phone || "").replace(/[^\d+]/g, "");
+    var bar = document.createElement("div");
+    bar.className = "mbar";
+    bar.innerHTML = '<a class="mbar-main" href="#contact">' + esc(h.button || "Demander une date") + "</a>" +
+      (telLink ? '<a class="mbar-call" href="tel:' + esc(telLink) + '" aria-label="Appeler ' + esc(ct.phone) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></a>' : "");
+    document.body.appendChild(bar);
+    setupMobileBar(bar);
+
     document.getElementById("footer").innerHTML = "© " + new Date().getFullYear() + " " + esc(h.title) + ", pianiste · " +
       (ct.email ? '<a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + "</a>" : "");
 
     setupForm(ct);
     setupReviews(ct);
+    setupAboutMore();
     setupReveal();
     setupFinale();
   }
@@ -233,6 +243,28 @@
         status.textContent = "Votre messagerie s'ouvre avec l'avis pré-rempli. Merci !";
       }
     });
+  }
+
+  function setupAboutMore() {
+    var b = document.querySelector(".more-text"), t = document.querySelector(".about-text");
+    if (!b || !t) return;
+    if (t.querySelectorAll("p").length < 2) { b.remove(); return; }
+    b.addEventListener("click", function () {
+      var open = t.classList.toggle("open");
+      b.setAttribute("aria-expanded", String(open));
+      b.textContent = open ? "Réduire" : "Lire la suite";
+    });
+  }
+
+  function setupMobileBar(bar) {
+    var hero = document.querySelector(".hero"), contact = document.getElementById("contact");
+    var heroOut = false, contactIn = false;
+    var sync = function () { bar.classList.toggle("show", heroOut && !contactIn); };
+    if (!("IntersectionObserver" in window)) { bar.classList.add("show"); return; }
+    var heroIO = new IntersectionObserver(function (es) { heroOut = !es[0].isIntersecting; sync(); }, { threshold: 0.15 });
+    var contactIO = new IntersectionObserver(function (es) { contactIn = es[0].isIntersecting; sync(); }, { threshold: 0.05 });
+    if (hero) heroIO.observe(hero);
+    if (contact) contactIO.observe(contact);
   }
 
   function formulaLabel(f) {

@@ -238,4 +238,92 @@ textarea { min-height: 130px; resize: vertical; }
   .highlights { grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
   .highlights strong { font-size: 1.5rem; }
 }
+/* Mobile : barre d'action fixe */
+.mbar { display: none; }
+.more-text { display: none; }
+.swipe-hint { display: none; }
+
+/* ===== Version mobile ===== */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  section { padding: 56px 0; }
+  .wrap { padding: 0 20px; }
+  h2 { font-size: 2rem; }
+  .eyebrow { margin-bottom: .6rem; }
+
+  /* Accueil */
+  .hero-img { height: 52vh; min-height: 300px; }
+  .hero h1 { font-size: 3.1rem; }
+  .hero p { font-size: 1.02rem; margin-bottom: 1.6rem; }
+  .hero .btn { width: 100%; text-align: center; padding: 16px; }
+
+  /* À propos : photo plus courte, texte repliable */
+  .about-img img { aspect-ratio: 1 / 1; object-position: 50% 30%; }
+  .about-text p:not(:first-child) { display: none; }
+  .about-text.open p { display: block; }
+  .more-text { display: inline-block; background: none; border: 0; padding: 4px 0 0; color: var(--gold); font: 500 .85rem var(--sans); letter-spacing: .12em; text-transform: uppercase; cursor: pointer; min-height: 44px; }
+  .highlights { margin-top: 1.2rem; }
+
+  /* Prestations : cartes à faire défiler */
+  .services .center > div { height: 1rem !important; }
+  .cards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { flex: 0 0 78%; scroll-snap-align: start; padding: 24px 20px; opacity: 1 !important; transform: none !important; }
+  .swipe-hint { display: block; text-align: center; font-size: .78rem; color: var(--muted); margin-top: 10px; letter-spacing: .06em; }
+
+  /* Bandeau photos : une grande + deux petites */
+  .photostrip img { height: 44vw; }
+  .photostrip img:first-child { height: 64vw; }
+
+  /* Formules : compactes, prix bien visible */
+  .formulas .lead { font-size: .95rem; }
+  .formula-grid { gap: 12px; margin-top: 1.6rem; }
+  .formula { text-align: left; padding: 20px; display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: baseline; }
+  .formula .num { display: none; }
+  .formula h3 { margin: 0; font-size: 1.35rem; grid-column: 1; }
+  .formula .price { grid-column: 2; grid-row: 1; margin: 0; font-size: .78rem; white-space: nowrap; text-align: right; }
+  .formula p { grid-column: 1 / -1; margin: .4rem 0 0; }
+  .formula-link { grid-column: 1 / -1; justify-content: flex-start; padding-top: .6rem; }
+
+  /* Entreprises */
+  .corp-photo img { aspect-ratio: 16 / 10; object-position: 40% 30%; }
+  .corporate-box.with-photo > div { padding: 24px 20px; }
+  .corporate-box .btn { width: 100%; text-align: center; }
+
+  /* Répertoire et lieux : photos retirées pour alléger */
+  #repertoire .side-photo, .residences .side-photo { display: none; }
+  .rep { padding: 18px 12px 18px 0; }
+  .rep h3, .res h3 { font-size: 1.3rem; }
+
+  /* Avis : à faire défiler */
+  .quotes { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -20px; padding: 0 20px 6px; scrollbar-width: none; }
+  .quotes::-webkit-scrollbar { display: none; }
+  .quote { flex: 0 0 84%; scroll-snap-align: start; padding: 24px 22px; }
+  .quote[hidden] { display: none; }
+  .quote blockquote { font-size: 1.2rem; }
+  .review-actions { margin-top: 1.6rem; }
+  .review-actions .btn { width: 100%; text-align: center; }
+
+  /* FAQ */
+  .faq summary { font-size: 1.2rem; }
+
+  /* Contact : le formulaire d'abord, les coordonnées ensuite */
+  .contact-info { display: contents; }
+  .contact-info > .eyebrow, .contact-info > h2, .contact-info > p { order: 0; }
+  .contact-grid > form { order: 1; }
+  .contact-lines { order: 2; margin-top: .5rem; }
+  .contact-grid { gap: 0; }
+  .contact-info > p { margin-bottom: 1.5rem; }
+  form { gap: 14px; }
+  form .btn { width: 100%; padding: 16px; }
+
+  /* Barre fixe */
+  .mbar { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60; gap: 10px; transform: translateY(140%); transition: transform .35s ease; }
+  .mbar.show { transform: none; }
+  .mbar-main { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; background: var(--gold); color: var(--navy); text-decoration: none; font: 500 .85rem var(--sans); letter-spacing: .14em; text-transform: uppercase; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .mbar-call { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); border: 1px solid rgba(201,167,100,.6); color: var(--gold-soft); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  .mbar-call svg { width: 22px; height: 22px; fill: currentColor; }
+  .footer { padding-bottom: 90px; }
+}
+
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
