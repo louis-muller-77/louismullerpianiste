@@ -14,7 +14,7 @@
   },
   "about": {
     "title": "Quinze ans de piano, et l'envie de faire vibrer une salle",
-    "text": "Je joue du piano depuis plus de quinze ans, avec une formation de conservatoire, et je me produis aujourd'hui chaque semaine dans des lieux parisiens.\n\nMon rôle : installer la bonne ambiance au bon moment. Un fond musical élégant pendant le cocktail, des standards que tout le monde fredonne au dîner, puis un final plus enlevé quand la soirée décolle. Je construis le répertoire avec vous, je m'adapte à la salle et au public, et je reste volontiers un peu plus longtemps quand l'ambiance le demande.",
+    "text": "Je joue du piano depuis plus de quinze ans, avec une formation en conservatoire, et je me produis aujourd'hui chaque semaine dans des restaurants parisiens.\n\nMon objectif : créer une ambiance adaptée, au bon moment. Un fond musical élégant pendant le cocktail, des classiques que tout le monde fredonne au dîner, puis un final plus enlevé quand la soirée décolle. Je construis le répertoire avec vous, je m'adapte à la salle et au public, et je reste volontiers un peu plus longtemps quand l'ambiance le demande.",
     "image": "images/portrait-piano-bar.webp",
     "highlights": [
       {
@@ -94,6 +94,8 @@
   "repertoire": {
     "title": "Répertoire",
     "intro": "Un répertoire accessible et chaleureux, construit avec vous. Vous pouvez me demander vos morceaux préférés.",
+    "image": "images/mains-clavier.webp",
+    "image_alt": "Mains sur le clavier d'un piano à queue",
     "items": [
       {
         "style": "Classique",
@@ -111,12 +113,12 @@
         "style": "Pop, blues et musique latine",
         "examples": "Des titres connus de tous, arrangés pour le piano"
       }
-    ],
-    "image": "images/mains-clavier.webp",
-    "image_alt": "Mains sur le clavier d'un piano à queue"
+    ]
   },
   "residences": {
     "title": "Où m'écouter",
+    "image": "images/chapeau-gros-plan.webp",
+    "image_alt": "Louis Muller au piano dans un bar parisien",
     "items": [
       {
         "name": "OakenShield",
@@ -134,18 +136,16 @@
         "name": "Hôtel Estellar",
         "detail": "Lima, Pérou, six mois de résidence"
       }
-    ],
-    "image": "images/chapeau-gros-plan.webp",
-    "image_alt": "Louis Muller au piano dans un bar parisien"
+    ]
   },
   "video": {
     "title": "En vidéo",
-    "youtube": "",
     "caption": "Un extrait en situation. D'autres vidéos sur Instagram."
   },
-  "gallery": [],
   "testimonials": {
     "title": "Ils m'ont fait confiance",
+    "visible": 3,
+    "allow_reviews": true,
     "items": [
       {
         "quote": "Merci pour cette prestation : nous gardons d'excellents souvenirs de notre anniversaire de mariage. Nous recommanderons Louis autour de nous.",
@@ -165,9 +165,7 @@
         "event": "Anniversaire",
         "rating": 5
       }
-    ],
-    "visible": 3,
-    "allow_reviews": true
+    ]
   },
   "corporate": {
     "show": true,
@@ -202,14 +200,12 @@
     "text": "Dites-moi la date, le lieu et le type de soirée : je vous réponds sous 24 heures avec une proposition.",
     "email": "louismuller.musique@gmail.com",
     "phone": "06 01 71 73 17",
-    "instagram": "louis_muller_piano",
-    "linkaband": "",
-    "web3forms_key": ""
+    "instagram": "louis_muller_piano"
   },
   "finale": {
     "show": true,
     "video": "videos/piano-clavier.mp4",
     "poster": "videos/piano-clavier.jpg",
-    "caption": "Merci de votre visite. À très vite au piano."
+    "caption": "Merci pour votre visite. À très vite au piano."
   }
 }
