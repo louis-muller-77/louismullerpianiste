@@ -67,7 +67,7 @@
       },
       {
         "title": "Bars, restaurants et hôtels",
-        "text": "Soirées piano-bar ponctuelles ou résidences régulières, avec un répertoire qui fidélise la clientèle."
+        "text": "Soirées piano-bar ponctuelles ou prestations régulières, avec un répertoire qui fidélise la clientèle."
       },
       {
         "title": "Concerts",
@@ -138,7 +138,7 @@
     ]
   },
   "residences": {
-    "eyebrow": "Résidences",
+    "eyebrow": "Enseignes",
     "title": "Où m'écouter",
     "image": "images/chapeau-gros-plan.webp",
     "image_alt": "Louis Muller au piano dans un bar parisien",
@@ -157,7 +157,7 @@
       },
       {
         "name": "[Hôtel Estellar] (https://www.estelarmiraflores.com/en/restaurants/)",
-        "detail": "Lima, Pérou, six mois de résidence"
+        "detail": "Lima, Pérou, six mois au piano"
       }
     ]
   },
