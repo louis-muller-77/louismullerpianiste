@@ -31,6 +31,7 @@
     "eyebrow": "À propos",
     "title": "Quinze ans de piano, et l'envie de faire vibrer une salle",
     "text": "Je joue du piano depuis plus de quinze ans, avec une formation en conservatoire, et je me produis aujourd'hui chaque semaine dans des restaurants parisiens.\n\nMon objectif : créer une ambiance adaptée, au bon moment. Un fond musical élégant pendant le cocktail, des classiques que tout le monde fredonne au dîner, puis un final plus enlevé quand la soirée décolle. Je construis le répertoire avec vous, je m'adapte à la salle et au public, et je reste volontiers un peu plus longtemps quand l'ambiance le demande.",
+    "more_label": "Lire la suite",
     "image": "images/portrait-piano-bar.webp",
     "highlights": [
       {
@@ -45,12 +46,12 @@
         "number": "4,8/5",
         "label": "note moyenne de mes clients"
       }
-    ],
-    "more_label": "Lire la suite"
+    ]
   },
   "services": {
     "eyebrow": "Prestations",
     "title": "Pour quels événements ?",
+    "swipe_hint": "Faites glisser pour voir tous les événements →",
     "items": [
       {
         "title": "Mariages et fiançailles",
@@ -72,8 +73,7 @@
         "title": "Concerts",
         "text": "Programmes classiques, jazz ou chanson, en solo ou avec mes chanteuses."
       }
-    ],
-    "swipe_hint": "Faites glisser pour voir tous les événements →"
+    ]
   },
   "photostrip": [
     {
@@ -93,6 +93,7 @@
     "eyebrow": "Formules",
     "title": "Les formules",
     "note": "Chaque prestation s'adapte à votre événement : durée, lieu et répertoire. Je joue de préférence sur le piano du lieu, et je peux venir avec un piano numérique et une sonorisation si besoin.",
+    "link_text": "Demander cette formule",
     "items": [
       {
         "name": "Piano solo",
@@ -109,8 +110,7 @@
         "text": "Une vraie formation pour faire danser et chanter toute la salle.",
         "price": "Parlons-en"
       }
-    ],
-    "link_text": "Demander cette formule"
+    ]
   },
   "repertoire": {
     "eyebrow": "Répertoire",
@@ -144,15 +144,15 @@
     "image_alt": "Louis Muller au piano dans un bar parisien",
     "items": [
       {
-        "name": "OakenShield",
+        "name": "[OakenShield] (https://oakenshield.bar/)",
         "detail": "Paris, tous les mercredis soir"
       },
       {
-        "name": "Roger la Grenouille",
+        "name": "[Roger la Grenouille] (https://www.roger-la-grenouille.com/?utm_source=google&utm_medium=cpc&utm_campaign=24432215455&utm_content=830472846650&utm_term=g&gad_source=1&gad_campaignid=24432215455&gbraid=0AAAABD5LyZCN654m9e2jiFPOoerBRTAXt&gclid=EAIaIQobChMIsfHxkIXTmAMVUZpoCR3qlCYHEAAYASAAEgIkz_D_BwE)",
         "detail": "Paris, tous les jeudis soir"
       },
       {
-        "name": "Bouquet Saint Paul",
+        "name": "[Bouquet Saint Paul] (https://www.lebouquetsaintpaul.fr/)",
         "detail": "Paris, occasionnellement"
       },
       {
@@ -171,6 +171,9 @@
     "title": "Ils m'ont fait confiance",
     "visible": 3,
     "allow_reviews": true,
+    "review_button": "Laisser un avis",
+    "more_button": "Plus d'avis",
+    "review_intro": "Vous avez fait appel à moi ? Votre avis m'aide beaucoup. Il sera publié sur le site après relecture.",
     "items": [
       {
         "quote": "Merci pour cette prestation : nous gardons d'excellents souvenirs de notre anniversaire de mariage. Nous recommanderons Louis autour de nous.",
@@ -190,19 +193,16 @@
         "event": "Anniversaire",
         "rating": 5
       }
-    ],
-    "review_button": "Laisser un avis",
-    "more_button": "Plus d'avis",
-    "review_intro": "Vous avez fait appel à moi ? Votre avis m'aide beaucoup. Il sera publié sur le site après relecture."
+    ]
   },
   "corporate": {
     "eyebrow": "Entreprises",
     "show": true,
     "title": "Événements d'entreprise",
     "text": "Cocktails, séminaires, soirées clients, galas ou afterworks : je joue en solo ou avec ma formation, en m'adaptant au rythme de votre événement. Étudiant à HEC Paris, je connais les attentes du monde de l'entreprise : ponctualité, discrétion, interlocuteur unique et devis rapide.",
+    "button": "Demander un devis",
     "image": "images/costume-piano-queue-salle-boisee.webp",
-    "image_alt": "Louis Muller en costume au piano à queue dans une salle boisée",
-    "button": "Demander un devis"
+    "image_alt": "Louis Muller en costume au piano à queue dans une salle boisée"
   },
   "faq": {
     "eyebrow": "FAQ",
@@ -230,9 +230,6 @@
     "eyebrow": "Contact",
     "title": "Parlons de votre événement",
     "text": "Dites-moi la date, le lieu et le type de soirée : je vous réponds sous 24 heures avec une proposition.",
-    "email": "louismuller.musique@gmail.com",
-    "phone": "06 01 71 73 17",
-    "instagram": "louis_muller_piano",
     "submit": "Envoyer la demande",
     "events": [
       "Mariage",
@@ -244,7 +241,10 @@
       "Bar, restaurant, hôtel",
       "Autre"
     ],
-    "event_default": "Soirée privée"
+    "event_default": "Soirée privée",
+    "email": "louismuller.musique@gmail.com",
+    "phone": "06 01 71 73 17",
+    "instagram": "louis_muller_piano"
   },
   "finale": {
     "show": true,
