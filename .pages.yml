@@ -70,7 +70,14 @@ content:
           - { name: title, label: Titre, type: string }
           - { name: text, label: "Texte (laisser une ligne vide entre deux paragraphes)", type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
           - { name: more_label, label: "Bouton pour déplier le texte sur téléphone", type: string }
-          - { name: image, label: Photo, type: image, options: { media: images } }
+          - name: images
+            label: "Photos (carrousel, dans l'ordre d'apparition)"
+            description: "Glissez pour changer l'ordre. Avec une seule photo, pas de flèches."
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image, options: { media: images } }
+              - { name: alt, label: "Description de la photo (Google et accessibilité)", type: string }
           - name: highlights
             label: Chiffres clés
             type: object

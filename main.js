@@ -41,6 +41,8 @@
     if (!evList.length) evList = ["Mariage", "Fiançailles", "Anniversaire", "Soirée privée", "Dîner", "Événement d'entreprise", "Bar, restaurant, hôtel", "Autre"];
     var evDef = ct.event_default || "Soirée privée";
     var evOpts = evList.map(function (x) { return "<option" + (x === evDef ? " selected" : "") + ">" + esc(x) + "</option>"; }).join("");
+    var abImgs = list(ab.images).filter(function (x) { return x && x.image; });
+    if (!abImgs.length && ab.image) abImgs = [{ image: ab.image }];
     var html = "", S = {}, cur = "_hero";
     function cut(k) { S[cur] = html; html = ""; cur = k; }
 
@@ -64,7 +66,14 @@
 
     cut("about");
     html += '<section id="apropos"><div class="wrap about-grid">' +
-      (ab.image ? '<div class="about-img reveal"><img src="' + esc(ab.image) + '" alt="Portrait de ' + esc(h.title) + '" loading="lazy"></div>' : "<div></div>") +
+      (abImgs.length > 1 ?
+        '<div class="about-img about-slider reveal"><div class="slides">' + abImgs.map(function (x, i) {
+          return '<img class="slide" src="' + esc(x.image) + '" alt="' + esc(x.alt || "Photo de " + h.title) + '"' + (i ? ' loading="lazy"' : "") + ">";
+        }).join("") + '</div><div class="slider-nav">' +
+          '<button type="button" class="sl-btn sl-prev" aria-label="Photo précédente">‹</button>' +
+          '<span class="sl-count" aria-live="polite"></span>' +
+          '<button type="button" class="sl-btn sl-next" aria-label="Photo suivante">›</button></div></div>'
+      : abImgs.length ? '<div class="about-img reveal"><img src="' + esc(abImgs[0].image) + '" alt="' + esc(abImgs[0].alt || "Portrait de " + h.title) + '" loading="lazy"></div>' : "<div></div>") +
       '<div class="reveal"><span class="eyebrow">' + esc(ab.eyebrow || "À propos") + '</span><h2>' + esc(ab.title) + "</h2>" + '<div class="about-text">' + paras(ab.text) + '</div><button type="button" class="more-text" aria-expanded="false">' + esc(ab.more_label || "Lire la suite") + '</button>' +
         (list(ab.highlights).length ? '<div class="highlights">' + list(ab.highlights).map(function (x) {
           return "<div><strong>" + esc(x.number) + "</strong><span>" + esc(x.label) + "</span></div>";
@@ -254,6 +263,7 @@
     setupForm(ct);
     setupReviews(ct);
     setupAboutMore();
+    setupSlider();
     setupReveal();
     setupFinale();
   }
@@ -297,6 +307,34 @@
         status.textContent = "Votre messagerie s'ouvre avec l'avis pré-rempli. Merci !";
       }
     });
+  }
+
+  // Carrousel de photos (À propos) : la suivante dépasse derrière, flèches et glissé au doigt
+  function setupSlider() {
+    var box = document.querySelector(".about-slider");
+    if (!box) return;
+    var slides = Array.prototype.slice.call(box.querySelectorAll(".slide")), n = slides.length, cur = 0;
+    var count = box.querySelector(".sl-count");
+    var show = function (k) {
+      cur = (k + n) % n;
+      slides.forEach(function (el, i) {
+        var d = (i - cur + n) % n;
+        el.className = "slide" + (d === 0 ? " is-cur" : d === 1 ? " is-next" : d === n - 1 ? " is-prev" : "");
+        el.setAttribute("aria-hidden", d === 0 ? "false" : "true");
+      });
+      count.textContent = (cur + 1) + " / " + n;
+    };
+    box.querySelector(".sl-prev").addEventListener("click", function () { show(cur - 1); });
+    box.querySelector(".sl-next").addEventListener("click", function () { show(cur + 1); });
+    box.querySelector(".slides").addEventListener("click", function (e) { if (e.target.classList.contains("is-next")) show(cur + 1); });
+    var x0 = null;
+    box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    });
+    show(0);
   }
 
   function setupAboutMore() {
