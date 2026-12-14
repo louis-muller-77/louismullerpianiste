@@ -216,6 +216,8 @@ content:
         fields:
           - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : FAQ)", type: string }
           - { name: title, label: Titre, type: string }
+          - { name: image, label: Photo sur le côté (vide = pas de photo), type: image, options: { media: images } }
+          - { name: image_alt, label: Description de la photo, type: string }
           - name: items
             label: Questions
             type: object

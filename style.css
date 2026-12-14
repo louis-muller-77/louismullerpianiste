@@ -372,3 +372,7 @@ textarea { min-height: 130px; resize: vertical; }
 .about-slider .sl-prev { left: 4px; }
 .about-slider .sl-next { right: 4px; }
 .about-slider .sl-btn:hover, .about-slider .sl-btn:focus-visible { background: none; color: #fff; opacity: 1; }
+
+/* FAQ avec photo sur le côté */
+.faq .split details { max-width: none; margin: 0; }
+@media (max-width: 640px) { .faq .side-photo { display: none; } }

@@ -255,6 +255,8 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Questions fréquentes",
+    "image": "images/mains-clavier-nb.webp",
+    "image_alt": "Mains de Louis Muller sur le clavier, en noir et blanc",
     "items": [
       {
         "question": "Où vous déplacez-vous ?",

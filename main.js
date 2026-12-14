@@ -176,11 +176,13 @@
 
     cut("faq");
     if (list(fq.items).length) {
-      html += '<section class="faq"><div class="wrap">' +
-        '<div class="center reveal"><span class="eyebrow">' + esc(fq.eyebrow || "FAQ") + '</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
+      html += '<section class="faq"><div class="wrap' + (fq.image ? " split" : "") + '"><div>' +
+        '<div class="' + (fq.image ? "" : "center ") + 'reveal"><span class="eyebrow">' + esc(fq.eyebrow || "FAQ") + '</span><h2>' + esc(fq.title) + '</h2><div style="height:1.5rem"></div></div>' +
         list(fq.items).map(function (x) {
           return '<details class="reveal"><summary>' + esc(x.question) + "</summary><p>" + rt(x.answer) + "</p></details>";
-        }).join("") + "</div></section>";
+        }).join("") + "</div>" +
+        (fq.image ? '<figure class="side-photo reveal"><img src="' + esc(fq.image) + '" alt="' + esc(fq.image_alt) + '" loading="lazy"></figure>' : "") +
+        "</div></section>";
     }
 
     cut("contact");
