@@ -37,7 +37,7 @@ content:
                 - { value: formulas, label: "Formules" }
                 - { value: corporate, label: "Entreprises" }
                 - { value: repertoire, label: "Répertoire" }
-                - { value: residences, label: "Résidences" }
+                - { value: residences, label: "Enseignes" }
                 - { value: video, label: "Vidéo YouTube" }
                 - { value: testimonials, label: "Avis" }
                 - { value: faq, label: "Questions fréquentes" }
@@ -137,10 +137,10 @@ content:
               - { name: examples, label: Exemples, type: text, description: "Pour un lien : [mot cliquable](https://adresse.fr)" }
 
       - name: residences
-        label: Résidences (où m'écouter)
+        label: Enseignes
         type: object
         fields:
-          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Résidences)", type: string }
+          - { name: eyebrow, label: "Petit titre doré au-dessus (ex. : Enseignes)", type: string }
           - { name: title, label: Titre, type: string }
           - { name: image, label: Photo à côté des lieux, type: image, options: { media: images } }
           - { name: image_alt, label: Description de la photo, type: string }
