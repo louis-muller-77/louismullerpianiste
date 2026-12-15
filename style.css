@@ -380,3 +380,6 @@ textarea { min-height: 130px; resize: vertical; }
 .faq .split { grid-template-columns: 1.3fr .7fr; }
 .faq .side-photo { margin-right: calc(-1 * max(24px, (100vw - var(--max)) / 2 + 24px)); }
 .faq .side-photo img { aspect-ratio: auto; height: auto; border-radius: var(--radius) 0 0 var(--radius); }
+/* FAQ : photo décollée du bord droit (environ 56 px) */
+.faq .side-photo { margin-right: calc(-1 * max(0px, (100vw - var(--max)) / 2 + 24px - 56px)); }
+.faq .side-photo img { border-radius: var(--radius); }
