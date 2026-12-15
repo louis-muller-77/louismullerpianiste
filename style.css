@@ -383,3 +383,9 @@ textarea { min-height: 130px; resize: vertical; }
 /* FAQ : photo décollée du bord droit (environ 56 px) */
 .faq .side-photo { margin-right: calc(-1 * max(0px, (100vw - var(--max)) / 2 + 24px - 56px)); }
 .faq .side-photo img { border-radius: var(--radius); }
+/* FAQ : une seule colonne sur tablette et téléphone */
+@media (max-width: 860px) {
+  .faq .split { grid-template-columns: 1fr; }
+  .faq .side-photo { margin-right: 0; }
+  .faq .side-photo img { max-height: 70vh; width: 100%; object-fit: cover; }
+}
