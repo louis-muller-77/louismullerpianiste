@@ -391,3 +391,6 @@ textarea { min-height: 130px; resize: vertical; }
 }
 /* Téléphone et tablette : la grande photo du bandeau passe sous les deux petites */
 @media (max-width: 860px) { .photostrip img:first-child { order: 3; } }
+/* Entreprises : recadrage pour voir le piano (haut de l'image juste au-dessus de la tête) */
+@media (max-width: 860px) { .corp-photo img { object-position: 50% 60%; } }
+@media (max-width: 640px) { .corp-photo img { aspect-ratio: 1 / 1; object-position: 50% 100%; } }
