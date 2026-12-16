@@ -389,3 +389,5 @@ textarea { min-height: 130px; resize: vertical; }
   .faq .side-photo { margin-right: 0; }
   .faq .side-photo img { max-height: 70vh; width: 100%; object-fit: cover; }
 }
+/* Téléphone et tablette : la grande photo du bandeau passe sous les deux petites */
+@media (max-width: 860px) { .photostrip img:first-child { order: 3; } }
