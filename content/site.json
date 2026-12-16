@@ -75,12 +75,12 @@
     "swipe_hint": "Faites glisser pour voir tous les événements →",
     "items": [
       {
-        "title": "Mariages et fiançailles",
-        "text": "Cérémonie, cocktail, dîner : une musique sur mesure, de l'entrée des mariés aux premières danses."
-      },
-      {
         "title": "Soirées privées et anniversaires",
         "text": "Chez vous ou dans un lieu privatisé, une ambiance chaleureuse et vivante, à l'écoute de vos invités."
+      },
+      {
+        "title": "Mariages et fiançailles",
+        "text": "Cérémonie, cocktail, dîner : une musique sur mesure, de l'entrée des mariés aux premières danses."
       },
       {
         "title": "Dîners et dîners-spectacles",
